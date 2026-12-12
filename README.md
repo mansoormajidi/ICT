@@ -45,4 +45,7 @@ python3 -m http.server 4173
 بوردهای جیرا و ترلو شبیه‌سازی HTML هستند، نه تصویر ابزار واقعی.
 
 ## فونت‌ها
-فونت IRANSansX تجاری است و در `.gitignore` آمده تا در مخزن منتشر نشود. برای اجرای کامل، فایل‌های `IRANSansXFaNum-*.ttf` را در `assets/fonts/` بگذارید.
+فونت IRANSansX تجاری است و در `.gitignore` آمده تا در مخزن منتشر نشود. اگر این فونت نباشد (مثلاً در نسخه آنلاین)، فونت آزاد Vazirmatn از Google Fonts جایگزین می‌شود. برای ظاهر اصلی، فایل‌های `IRANSansXFaNum-*.ttf` را در `assets/fonts/` بگذارید.
+
+## نسخه آنلاین
+https://mansoormajidi.github.io/ICT/

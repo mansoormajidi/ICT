@@ -1,3 +1,5 @@
+/* Free Persian fallback for the published version (IRANSansX is not in the repo) */
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200..700&display=swap");
 /* Theme derived from mansvr.ir: paper/ink palette, guide grid, light display type, pixel accent */
 
 @font-face { font-family: "IRANSansX"; src: url("fonts/IRANSansXFaNum-UltraLight.ttf") format("truetype"); font-weight: 200; font-display: block; }
@@ -28,8 +30,8 @@
   --green: #10b981;
   --red: #ef4444;
   --panel-shadow: #0f172a14;
-  --fa: "IRANSansX", "Open Sans", system-ui, sans-serif;
-  --en: "Open Sans", "IRANSansX", system-ui, sans-serif;
+  --fa: "IRANSansX", "Vazirmatn", "Open Sans", system-ui, sans-serif;
+  --en: "Open Sans", "IRANSansX", "Vazirmatn", system-ui, sans-serif;
   --px: "Pixelify Sans", ui-monospace, Menlo, monospace;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
