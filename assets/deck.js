@@ -119,6 +119,10 @@
     if (e.target.closest('.modal-close') || e.target.classList.contains('modal')) closeModals();
   });
 
+  // quiz cards: the whole card toggles its answer
+  document.addEventListener('click', e => { const q = e.target.closest('.qcard'); if (q) { q.classList.toggle('open'); q.blur(); } });
+  document.addEventListener('keydown', e => { const q = e.target.closest && e.target.closest('.qcard'); if (q && (e.key === 'Enter' || e.key === ' ')) e.stopImmediatePropagation(); }, true);
+
   // after clicking an accordion row, return focus so Space/Enter keep advancing slides
   document.addEventListener('click', e => { const s = e.target.closest('summary'); if (s) setTimeout(() => s.blur()); });
   addEventListener('hashchange', () => go((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
