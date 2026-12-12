@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahyar Abdi — Biology, Pharmacology, Genomics</title>
+<meta name="description" content="Mahyar Abdi — B.Sc. Biology, Shahid Beheshti University. Research in seizure pharmacology (ketoprofen, NF-κB) and Helicobacter pylori outer-membrane protein genomics.">
+<link rel="icon" href="https://mahyar-abdi.github.io/images/android-chrome-512x512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,700&family=42dot+Sans:wght@300;400;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#144372; --blue:#2d87e4; --ice:#ecf6ff; --white:#fff; --black:#000;
+    --line:rgba(20,67,114,.12); --line-2:rgba(20,67,114,.07);
+    --muted:rgba(20,67,114,.62);
+    --grotesk:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+    --sans:"42dot Sans","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --pad:clamp(18px,2.2vw,32px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--navy);font-family:var(--grotesk);font-size:16px;line-height:1.4;letter-spacing:-.05em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img,canvas{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{padding:0 var(--pad)}
+  .mono{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;font-size:11px}
+  .label{font-family:var(--sans);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:-.05em}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 12px;z-index:100;border-radius:6px}
+  .skip:focus{left:8px}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font-family:var(--grotesk);font-weight:500;font-size:15px;letter-spacing:-.05em;padding:11px 16px;border-radius:6px;text-transform:uppercase;transition:background .25s,transform .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px -8px rgba(20,67,114,.6)}
+  .btn:hover{background:var(--blue)}
+  .btn .arr{transition:transform .25s}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* header */
+  header.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:background .3s,padding .3s}
+  header.top.scrolled{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:12px;padding-bottom:12px}
+  .logo{display:flex;align-items:center;gap:16px}
+  .logo canvas{width:52px;height:52px;image-rendering:pixelated}
+  .logo small{display:block;font-size:13px;font-weight:200;line-height:1.35;letter-spacing:-.05em}
+  .top nav{display:flex;align-items:center;gap:28px}
+  .top nav ul{display:flex;gap:26px;list-style:none}
+  .top nav ul a{font-size:13px;text-transform:uppercase;position:relative}
+  .top nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .3s}
+  .top nav ul a:hover::after{right:0}
+  .top .btn{font-size:13px;padding:9px 12px}
+  .menu-btn{display:none;font-weight:600;text-transform:uppercase;font-size:14px;background:var(--navy);color:#fff;padding:9px 14px;border-radius:6px}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;padding-top:120px;overflow:hidden}
+  .rings{position:absolute;left:-20%;right:-20%;top:-20%;height:140%;pointer-events:none;z-index:0;
+    background:repeating-radial-gradient(circle at 45% 38%,rgba(20,67,114,0) 0 60px,rgba(20,67,114,.07) 70px,rgba(20,67,114,0) 82px,rgba(20,67,114,0) 140px);filter:blur(6px);
+    -webkit-mask:radial-gradient(circle at 45% 38%,#000 0 35%,transparent 62%);mask:radial-gradient(circle at 45% 38%,#000 0 35%,transparent 62%);animation:breathe 9s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.05)}}
+  .hero-stage{position:relative;z-index:1;display:grid;grid-template-columns:1fr 2.2fr 1.3fr;align-items:center;gap:24px;min-height:62vh}
+  .badges{display:flex;flex-direction:column;gap:34px;align-items:flex-start;padding-left:24px}
+  .badge{display:flex;flex-direction:column;align-items:center;gap:8px;width:110px;text-align:center;color:var(--blue)}
+  .badge .ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;font-family:var(--grotesk);font-size:18px;letter-spacing:0}
+  .badge .mono{font-size:9px;line-height:1.35;color:var(--blue);letter-spacing:0}
+  .art{position:relative;height:min(62vh,600px)}
+  #cell{position:absolute;left:4%;top:0;width:min(62vh,600px);height:min(62vh,600px);image-rendering:pixelated}
+  .card{position:absolute;right:0;bottom:6%;width:min(52%,380px);background:#000;color:#fff;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,67,114,.6);transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .card:hover{transform:rotate(0) translateY(-6px)}
+  .card .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:contrast(1.05) brightness(.82)}
+  .card .ph .c{position:absolute;right:10px;top:10px;font-size:10px}
+  .card .nm{position:absolute;left:12px;bottom:6px;font-size:clamp(28px,3vw,44px);font-weight:500;line-height:1;letter-spacing:-.05em}
+  .card .bar{display:flex;justify-content:space-between;align-items:center;padding:12px;font-size:11px}
+  .hero-copy p{font-size:clamp(20px,1.9vw,28px);font-weight:200;line-height:1.15;max-width:15em}
+  .hero-copy p b{font-weight:500;color:var(--blue)}
+  .hero-copy .btn{margin-top:28px}
+  .giant-clip{position:relative;z-index:1;overflow:hidden;padding-bottom:.06em;margin-top:2vh}
+  .giant{font-weight:500;font-size:clamp(64px,20.4vw,330px);line-height:.85;letter-spacing:-.055em;color:var(--blue);white-space:nowrap;padding:0 calc(var(--pad) - .04em)}
+  .giant span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .15s}
+  .loaded .giant span{transform:none}
+
+  /* intro */
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:clamp(80px,10vw,150px) var(--pad) 40px}
+  .intro .lead{font-size:clamp(22px,2.2vw,32px);font-weight:200;line-height:1.12;max-width:17em}
+  .intro .lead + .lead{margin-top:.9em}
+  .intro .lead b{font-weight:500}
+  .strip{display:flex;gap:14px;align-items:center;justify-content:center;perspective:1200px;height:100%}
+  .strip figure{width:30%;aspect-ratio:3/4;border-radius:10px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(20,67,114,.55);transition:transform .6s cubic-bezier(.2,.8,.2,1);background:#fff}
+  .strip figure:nth-child(1){transform:rotateY(28deg) scale(.88)}
+  .strip figure:nth-child(2){transform:translateZ(40px);width:36%}
+  .strip figure:nth-child(3){transform:rotateY(-28deg) scale(.88)}
+  .strip:hover figure{transform:none}
+  .strip img{width:100%;height:100%;object-fit:cover}
+
+  /* glance + numbers */
+  .glance-nums{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:60px var(--pad) clamp(80px,10vw,140px)}
+  .glance-list{margin-top:26px;border-top:1px solid var(--line)}
+  .glance-list > div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .glance-list dt{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:-.03em}
+  .glance-list dd{font-size:17px;font-weight:400}
+  .glance-list dd b{font-weight:500;color:var(--blue)}
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;margin-top:26px}
+  .big{display:flex;align-items:flex-start;font-family:var(--sans);font-weight:700;line-height:1;color:var(--blue);letter-spacing:-.05em}
+  .num .big{font-size:clamp(44px,4.4vw,64px)}
+  .odo{display:inline-block;height:1em;overflow:hidden}
+  .odo > span{display:flex;flex-direction:column;transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+  .odo > span i{font-style:normal;height:1em;line-height:1}
+  .num p{font-size:14px;font-weight:200;margin-top:10px;max-width:16em;line-height:1.2}
+
+  /* research / works */
+  .works{padding:clamp(60px,8vw,110px) 0 clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+  .works-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--pad)}
+  .works-head h2{font-size:20px;font-weight:400;display:flex;gap:20px;align-items:baseline}
+  .works-head h2 small{font-size:16px;font-weight:400;color:var(--muted)}
+  .works-head .count{font-size:20px}
+  .tabs{display:flex;gap:8px;padding:18px var(--pad) 0}
+  .tabs button{font-family:var(--grotesk);font-size:14px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);color:var(--navy);transition:.25s}
+  .tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .project{display:none;padding-top:10px}
+  .project.on{display:block;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+  .p-title{position:relative;z-index:2;font-weight:500;font-size:clamp(48px,7.6vw,118px);line-height:.92;letter-spacing:-.055em;color:var(--blue);text-align:center;padding:0 var(--pad);max-width:14ch;margin:24px auto 0}
+  .p-title i{font-style:italic;font-weight:400}
+  .p-gallery{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px;padding:0 var(--pad);margin-top:-.35em;perspective:1600px;align-items:center}
+  .p-gallery figure{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(20,67,114,.5);cursor:zoom-in;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .p-gallery figure:nth-child(1){transform:rotateY(18deg)}
+  .p-gallery figure:nth-child(3){transform:rotateY(-18deg)}
+  .p-gallery figure:hover{transform:none}
+  .p-gallery figure.fig{border:1px solid var(--line);padding:10px}
+  .p-gallery img{width:100%;height:auto;object-fit:cover}
+  .p-gallery figure:not(.fig) img{aspect-ratio:4/3}
+  .p-info{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--pad);padding:34px var(--pad) 0}
+  .p-info .cat{font-size:16px;font-weight:700}
+  .p-info .desc{font-size:clamp(18px,1.5vw,22px);font-weight:200;line-height:1.2;margin-top:8px;max-width:30em}
+  .p-info .btn{margin-top:22px}
+  .p-metrics{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .p-metrics .big{font-size:clamp(30px,2.4vw,40px)}
+  .p-metrics p{font-size:13px;font-weight:200;margin-top:8px;line-height:1.2}
+  .p-detail{display:grid;grid-template-columns:repeat(4,1fr);margin:34px var(--pad) 0;border-top:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.2,.8,.2,1)}
+  .project.open .p-detail{max-height:1200px}
+  .p-detail > div{padding:22px 20px 26px 0}
+  .p-detail > div + div{padding-left:20px;border-left:1px solid var(--line-2)}
+  .p-detail h4{font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:-.03em;color:var(--blue);margin-bottom:10px}
+  .p-detail p{font-size:15px;font-weight:300;line-height:1.35;letter-spacing:-.03em}
+  .p-detail p b{font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font-family:var(--sans);font-size:12px;letter-spacing:-.02em;padding:4px 9px;border-radius:999px;background:var(--ice);color:var(--navy)}
+
+  /* expertise (services style) */
+  .expertise{padding:clamp(80px,10vw,140px) var(--pad);border-top:1px solid var(--line)}
+  .ex-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-bottom:40px}
+  .ex-head h2{font-size:21px;font-weight:700}
+  .ex-head p{font-size:clamp(24px,2.3vw,34px);font-weight:400;line-height:1.08}
+  .ex-head p b{font-weight:500}
+  .ex-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--pad);align-items:start}
+  .ex-list{list-style:none}
+  .ex-list li{border-bottom:1px solid var(--line)}
+  .ex-list button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font-family:var(--grotesk);font-size:clamp(28px,3.1vw,46px);font-weight:300;letter-spacing:-.05em;color:var(--blue);padding:12px 0;transition:font-weight .3s,padding .3s}
+  .ex-list li.on button{font-weight:500}
+  .ex-list button:hover{padding-left:8px}
+  .ex-list .sub{display:flex;flex-wrap:wrap;gap:6px;max-height:0;overflow:hidden;transition:max-height .5s,padding .5s}
+  .ex-list li.on .sub{max-height:140px;padding:0 0 18px}
+  .ex-list .sub span{font-family:var(--grotesk);font-size:14px;font-weight:500;letter-spacing:-.03em;background:var(--navy);color:#fff;padding:5px 10px;border-radius:5px}
+  .ex-media{position:sticky;top:100px;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#fff;box-shadow:0 30px 60px -30px rgba(20,67,114,.5)}
+  .ex-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+  .ex-media img.contain{object-fit:contain;padding:14px}
+  .ex-media img.on{opacity:1}
+
+  /* process (dark) */
+  .process{position:relative;background:#000;color:#fff;overflow:hidden}
+  .process .bg{position:absolute;inset:0;background:url(https://mahyar-abdi.github.io/images/mahyar-abdi-jungle-after-rain.webp) center/cover;opacity:.32;filter:grayscale(.3)}
+  .process .inner{position:relative;padding:clamp(80px,10vw,140px) var(--pad)}
+  .process h2{font-size:clamp(56px,10.5vw,160px);font-weight:500;letter-spacing:-.055em;line-height:.9}
+  .process .sub{font-size:20px;font-weight:300;max-width:24em;margin-top:22px;color:rgba(255,255,255,.75)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);margin-top:clamp(60px,8vw,110px)}
+  .step{border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
+  .step .n{font-size:20px;font-weight:400}
+  .step .lb{font-family:var(--sans);font-size:16px;margin:26px 0 12px;letter-spacing:-.04em}
+  .step p{font-size:15px;font-weight:300;line-height:1.3;color:rgba(255,255,255,.82)}
+  .step ul{list-style:none;margin-top:16px}
+  .step li{font-size:14px;font-weight:200;padding:7px 0;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+  .scroll-hint{position:absolute;right:var(--pad);top:clamp(80px,10vw,140px);font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:8px}
+  .scroll-hint::before{content:"";width:1px;height:40px;background:rgba(255,255,255,.5);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* presentations */
+  .talks{padding:clamp(80px,10vw,140px) var(--pad);background:var(--ice)}
+  .talks h2{font-size:clamp(34px,3vw,42px);font-weight:500;color:var(--blue);letter-spacing:-.05em}
+  .talks .top-row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .talks .top-row p{font-size:16px;font-weight:300;max-width:26em}
+  .talk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  .talk{background:#fff;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;box-shadow:0 1px 0 var(--line)}
+  .talk:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(20,67,114,.45)}
+  .talk .th{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--ice)}
+  .talk .th img{width:100%;height:100%;object-fit:cover}
+  .talk .when{display:flex;justify-content:space-between;color:var(--blue)}
+  .talk h3{font-size:18px;font-weight:400;line-height:1.12;letter-spacing:-.04em}
+  .talk .venue{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12px;letter-spacing:-.02em;color:var(--muted);line-height:1.35}
+  .talk .venue b{color:var(--navy);font-weight:700}
+
+  /* background accordion */
+  .bgfaq{display:grid;grid-template-columns:1fr 1.3fr;gap:var(--pad);padding:clamp(80px,10vw,140px) var(--pad)}
+  .bgfaq h2{font-size:clamp(34px,3vw,44px);font-weight:500;color:var(--blue);line-height:1;max-width:11em}
+  .bgfaq .note{font-size:16px;font-weight:200;margin-top:18px;max-width:22em}
+  .acc{border-top:1px solid var(--line)}
+  .acc details{border-bottom:1px solid var(--line)}
+  .acc summary{list-style:none;display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:18px 0;cursor:pointer}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary h3{font-size:18px;font-weight:700;letter-spacing:-.04em}
+  .acc summary .d{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:-.02em}
+  .acc summary .pm{width:24px;height:24px;border-radius:50%;background:var(--ice);display:grid;place-items:center;font-size:16px;transition:transform .3s,background .3s}
+  .acc details[open] .pm{transform:rotate(45deg);background:var(--navy);color:#fff}
+  .acc .a{font-family:var(--sans);font-weight:300;font-size:15px;letter-spacing:-.02em;padding:0 0 20px;max-width:40em;line-height:1.45}
+  .now{display:inline-flex;align-items:center;gap:6px;color:var(--blue)!important}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,135,228,.55)}70%{box-shadow:0 0 0 8px rgba(45,135,228,0)}100%{box-shadow:0 0 0 0 rgba(45,135,228,0)}}
+
+  /* CTA */
+  .cta{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:clamp(80px,10vw,140px) var(--pad)}
+  .cta .bg{position:absolute;inset:0;background:url(https://mahyar-abdi.github.io/images/mahyar-abdi-caspiansea.webp) center/cover;opacity:.25;mix-blend-mode:luminosity}
+  .cta-grid{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:var(--pad);align-items:end}
+  .cta h2{font-size:clamp(52px,7.4vw,112px);font-weight:500;line-height:.92;letter-spacing:-.055em}
+  .cta p{font-family:var(--sans);font-size:15px;letter-spacing:-.04em;line-height:1.45;max-width:30em}
+  .cta ol{list-style:none;margin:24px 0 28px;border-top:1px solid rgba(255,255,255,.2)}
+  .cta li{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.2);font-family:var(--sans);font-size:14px;letter-spacing:-.04em;color:rgba(255,255,255,.6)}
+  .cta li b{color:#fff}
+  .cta .btn{background:#fff;color:var(--navy);font-size:18px;text-transform:none;padding:12px 18px}
+  .cta .btn:hover{background:var(--blue);color:#fff}
+
+  /* footer */
+  footer{position:relative;overflow:hidden;padding:60px var(--pad) 24px}
+  footer .sheen{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 0%,var(--ice),transparent 60%),radial-gradient(ellipse at 10% 40%,rgba(45,135,228,.08),transparent 50%);pointer-events:none}
+  .f-top{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+  .f-menu{list-style:none}
+  .f-menu a{font-size:clamp(36px,3.4vw,52px);font-weight:500;letter-spacing:-.05em;line-height:1.08;display:inline-block;transition:color .25s,transform .25s}
+  .f-menu a:hover{color:var(--blue);transform:translateX(6px)}
+  .socials{margin-top:30px}
+  .socials h4{font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:-.03em;margin-bottom:8px}
+  .socials div{display:flex;gap:18px;flex-wrap:wrap}
+  .socials a{font-family:var(--sans);font-size:14px;letter-spacing:-.04em;border-bottom:1px solid var(--line)}
+  .socials a:hover{color:var(--blue);border-color:var(--blue)}
+  .f-info{font-family:var(--sans);font-size:14px;letter-spacing:-.04em;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+  .f-info p{color:rgba(20,67,114,.7)}
+  .f-info a{color:var(--navy);border-bottom:1px solid var(--line)}
+  .f-bottom{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:70px}
+  .f-bottom .copy{font-family:var(--sans);font-size:24px;color:var(--blue);letter-spacing:-.05em}
+  .f-word{font-size:clamp(64px,10.5vw,160px);font-weight:500;letter-spacing:-.055em;line-height:.85;color:var(--blue);text-align:right}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(20,67,114,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;z-index:200;padding:5vw;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:82vh;border-radius:8px;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+  .lb .cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:11px}
+  .lb button{position:absolute;top:20px;right:20px;background:#fff;color:var(--navy);padding:9px 14px;border-radius:6px;font-weight:600;text-transform:uppercase;font-size:13px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.giant span{transform:none}.rings,.dot,.scroll-hint::before{animation:none}html{scroll-behavior:auto}}
+
+  /* responsive */
+  @media (max-width:1100px){
+    .hero-stage{grid-template-columns:1.8fr 1.2fr}
+    .badges{display:none}
+    .talk-grid{grid-template-columns:1fr 1fr}
+    .p-detail{grid-template-columns:1fr 1fr}
+    .p-detail > div:nth-child(3){border-left:0;padding-left:0}
+    .p-detail > div:nth-child(n+3){border-top:1px solid var(--line-2)}
+  }
+  @media (max-width:860px){
+    .top nav ul,.top nav .btn{display:none}
+    .menu-btn{display:block}
+    header.top.open{background:#fff;height:100vh;align-items:flex-start;flex-wrap:wrap;align-content:flex-start}
+    header.top.open nav{width:100%;flex-direction:column;align-items:flex-start;margin-top:40px;display:flex}
+    header.top.open nav ul{display:flex;flex-direction:column;gap:6px}
+    header.top.open nav ul a{font-size:44px;font-weight:500;text-transform:none}
+    header.top.open nav .btn{display:inline-flex}
+    header.top.open .menu-btn{position:absolute;right:var(--pad);top:20px}
+    .hero{min-height:auto;padding-top:100px}
+    .hero-stage{grid-template-columns:1fr}
+    .art{height:auto;aspect-ratio:1/1.05}
+    #cell{width:88%;height:auto;aspect-ratio:1;left:0}
+    .card{width:62%;bottom:0}
+    .intro,.glance-nums,.p-info,.ex-head,.ex-grid,.bgfaq,.cta-grid,.f-top{grid-template-columns:1fr}
+    .strip{margin-top:30px}
+    .p-gallery{grid-template-columns:1fr}
+    .p-gallery figure{transform:none!important}
+    .p-gallery figure:not(.fig){display:none}
+    .ex-media{display:none}
+    .steps{grid-template-columns:1fr 1fr}
+    .f-bottom{flex-direction:column;align-items:flex-start}
+    .f-word{text-align:left}
+    .scroll-hint{display:none}
+    .giant{white-space:normal;font-size:30vw;line-height:.82}
+  }
+  @media (max-width:560px){
+    .glance-list > div{grid-template-columns:1fr;gap:2px}
+    .p-detail,.steps,.talk-grid,.p-metrics,.f-info{grid-template-columns:1fr}
+    .p-detail > div{border-left:0!important;padding-left:0!important;border-top:1px solid var(--line-2)}
+    .acc summary{grid-template-columns:1fr auto}
+    .acc summary .d{grid-column:1;grid-row:2}
+    .acc summary .pm{grid-row:1/3;grid-column:2}
+    .logo small{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top" id="top">
+  <a href="#home" class="logo" aria-label="Mahyar Abdi — home">
+    <canvas id="mark" width="13" height="13" aria-hidden="true"></canvas>
+    <small>Biology, Pharmacology, Genomics<br>Mahyar Abdi © <span class="yr">2026</span></small>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#presentations">Posters</a></li>
+      <li><a href="#background">Background</a></li>
+    </ul>
+    <a href="mailto:Mahyarr.Abdi789@gmail.com" class="btn">Get in touch</a>
+  </nav>
+  <button class="menu-btn" aria-expanded="false">Menu</button>
+</header>
+
+<main id="content">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="rings" aria-hidden="true"></div>
+  <div class="hero-stage wrap">
+    <div class="badges" aria-hidden="true">
+      <div class="badge"><span class="ic">~</span><span class="mono">SBU · Tehran<br>Est. 2021</span></div>
+      <div class="badge"><span class="ic">◎</span><span class="mono">35°41′N — 51°25′E</span></div>
+      <div class="badge"><span class="ic">✳</span><span class="mono">Research Asst.<br>Since 2023</span></div>
+    </div>
+    <div class="art">
+      <canvas id="cell" width="64" height="64" aria-hidden="true"></canvas>
+      <a href="#research" class="card" aria-label="Go to research">
+        <div class="ph">
+          <img src="https://mahyar-abdi.github.io/images/android-chrome-512x512.png" alt="Portrait of Mahyar Abdi">
+          <span class="c mono">© 2026</span>
+          <span class="nm">Mahyar Abdi</span>
+        </div>
+        <div class="bar mono"><span>▶ See the research</span><span>B.Sc. Biology</span></div>
+      </a>
+    </div>
+    <div class="hero-copy">
+      <p>Biologist connecting <b>in&#8209;vivo pharmacology</b> with <b>computational genomics</b>, from seizure models to bacterial genomes.</p>
+      <a href="mailto:Mahyarr.Abdi789@gmail.com" class="btn">Let's talk</a>
+    </div>
+  </div>
+  <div class="giant-clip"><h1 class="giant"><span>Mahyar Abdi</span></h1></div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="rv">
+    <p class="lead">I'm a <b>Biology graduate of Shahid Beheshti University</b> and a research assistant there since 2023.</p>
+    <p class="lead">My work runs on two tracks: testing how anti-inflammatory drugs change <b>seizure behaviour</b> in rats, and writing <b>Python pipelines</b> that read bacterial genomes for vaccine targets.</p>
+    <p class="lead">(Both ask the same question: what does the molecule actually do?)</p>
+  </div>
+  <div class="strip rv" aria-hidden="true">
+    <figure><img src="https://mahyar-abdi.github.io/images/biology-conf.jpg" alt=""></figure>
+    <figure><img src="https://mahyar-abdi.github.io/images/seizure-project.jpg" alt="" style="object-fit:contain;padding:8px"></figure>
+    <figure><img src="https://mahyar-abdi.github.io/images/bioinformatics-conf.jpg" alt=""></figure>
+  </div>
+</section>
+
+<!-- GLANCE + NUMBERS -->
+<section class="glance-nums">
+  <div class="rv">
+    <h2 class="label">At a glance</h2>
+    <dl class="glance-list">
+      <div><dt>Education</dt><dd><b>B.Sc. Biology</b>, Shahid Beheshti University · 2021–2025</dd></div>
+      <div><dt>Current role</dt><dd>Research Assistant, SBU · since June 2023</dd></div>
+      <div><dt>Interests</dt><dd>Neuropharmacology, bioinformatics, molecular &amp; structural biology, genomics</dd></div>
+      <div><dt>Techniques</dt><dd>PTZ seizure model, TAC/TOS assays, gene expression, WGS analysis, Python, BLAST+</dd></div>
+      <div><dt>Based in</dt><dd>Tehran, Iran</dd></div>
+    </dl>
+  </div>
+  <div class="rv">
+    <h2 class="label">Let the numbers talk</h2>
+    <div class="nums">
+      <div class="num"><div class="big" data-odo="600" data-suffix="+"></div><p>novel <i>H. pylori</i> OMP alleles identified</p></div>
+      <div class="num"><div class="big" data-odo="61"></div><p>outer-membrane protein genes screened in 30 isolates</p></div>
+      <div class="num"><div class="big" data-odo="4"></div><p>conference posters at three scientific congresses</p></div>
+      <div class="num"><div class="big" data-odo="3" data-suffix="yrs"></div><p>hands-on research at Shahid Beheshti University</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="works" id="research">
+  <div class="works-head">
+    <h2>Research <small>Selected projects</small></h2>
+    <span class="count"><span id="pIdx">1</span> — 2</span>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="0">Neuropharmacology</button>
+    <button role="tab" aria-selected="false" data-p="1">Bioinformatics</button>
+  </div>
+
+  <article class="project on" data-i="0">
+    <h3 class="p-title">Ketoprofen &amp; Seizures</h3>
+    <div class="p-gallery">
+      <figure data-full="https://mahyar-abdi.github.io/images/biology-conf.jpg" data-cap="23rd Iranian Congress of Biology · University of Tehran · Sep 2024"><img src="https://mahyar-abdi.github.io/images/biology-conf.jpg" alt="Certificate, Iranian Congress of Biology" loading="lazy"></figure>
+      <figure class="fig" data-full="https://mahyar-abdi.github.io/images/seizure-project.jpg" data-cap="Fig. 1 — Myoclonic jerks (a) and tonic-clonic seizure duration (b) by group"><img src="https://mahyar-abdi.github.io/images/seizure-project.jpg" alt="Bar charts of myoclonic jerks and GTCS duration for Control, PTZ, KP 1 and KP 10 groups"></figure>
+      <figure data-full="https://mahyar-abdi.github.io/images/epilepsy-conff.jpg" data-cap="21st Iranian Congress on Epilepsy · Tehran · Oct 2024"><img src="https://mahyar-abdi.github.io/images/epilepsy-conff.jpg" alt="Certificate, Iranian Congress on Epilepsy" loading="lazy"></figure>
+    </div>
+    <div class="p-info">
+      <div>
+        <div class="cat">Neuroscience · Pharmacology</div>
+        <p class="desc">Anticonvulsant effects of ketoprofen in a PTZ-induced seizure model in male Wistar rats, combining behavioural, biochemical and molecular analyses.</p>
+        <button class="btn more" aria-expanded="false">Project details <span class="arr">↓</span></button>
+      </div>
+      <div class="p-metrics">
+        <div><div class="big">p&nbsp;=&nbsp;.0003</div><p>fewer myoclonic jerks, KP 10 vs. PTZ group</p></div>
+        <div><div class="big">2024</div><p>Presented in Tehran, Iran</p></div>
+      </div>
+    </div>
+    <div class="p-detail">
+      <div><h4>[ Question ]</h4><p>Does the NSAID ketoprofen protect against seizures, and through which pathways?</p></div>
+      <div><h4>[ Model ]</h4><p>PTZ-induced seizures in male Wistar rats; behavioural scoring plus biochemical and molecular assays.</p><div class="chips"><span class="chip">In-vivo</span><span class="chip">TAC / TOS</span><span class="chip">Gene expression</span></div></div>
+      <div><h4>[ Findings ]</h4><p><b>Dose-dependent</b> drops in seizure severity, myoclonic jerks and tonic-clonic duration; restored TAC, lower TOS, <b>downregulated NF-κB (Nfkb1)</b>.</p></div>
+      <div><h4>[ Significance ]</h4><p>Supports a mechanistic link between COX-mediated inflammation, oxidative stress and seizure susceptibility.</p></div>
+    </div>
+  </article>
+
+  <article class="project" data-i="1">
+    <h3 class="p-title"><i>H. pylori</i> Membrane Diversity</h3>
+    <div class="p-gallery">
+      <figure data-full="https://mahyar-abdi.github.io/images/bioinformatics-conf.jpg" data-cap="4th International Iranian Conference on Bioinformatics · University of Zanjan · Feb 2025"><img src="https://mahyar-abdi.github.io/images/bioinformatics-conf.jpg" alt="Certificate, Iranian Conference on Bioinformatics" loading="lazy"></figure>
+      <figure class="fig" data-full="https://mahyar-abdi.github.io/images/hpylori-project.jpg" data-cap="Fig. 2 — Distribution and allelic diversity of 61 OMP genes across 30 Iranian isolates"><img src="https://mahyar-abdi.github.io/images/hpylori-project.jpg" alt="Distribution of outer membrane protein genes across H. pylori isolates" loading="lazy"></figure>
+      <figure data-full="https://mahyar-abdi.github.io/images/mahyar-abdi-lake-iran.webp" data-cap="Iran"><img src="https://mahyar-abdi.github.io/images/mahyar-abdi-lake-iran.webp" alt="" loading="lazy"></figure>
+    </div>
+    <div class="p-info">
+      <div>
+        <div class="cat">Bioinformatics · Genomics</div>
+        <p class="desc">Genetic diversity of outer-membrane proteins in <i>Helicobacter pylori</i>, a pathogen carried by more than half the world's population, from whole-genome sequences of Iranian isolates.</p>
+        <button class="btn more" aria-expanded="false">Project details <span class="arr">↓</span></button>
+      </div>
+      <div class="p-metrics">
+        <div><div class="big" data-odo="600" data-suffix="+"></div><p>novel alleles across 61 OMP genes</p></div>
+        <div><div class="big" data-odo="30"></div><p>Iranian clinical isolates analysed</p></div>
+      </div>
+    </div>
+    <div class="p-detail">
+      <div><h4>[ Question ]</h4><p>How diverse are <i>H. pylori</i> OMPs in Iranian isolates, and which are conserved?</p></div>
+      <div><h4>[ Approach ]</h4><p>WGS data from <b>30 isolates</b> screened with a <b>custom Python + BLAST+ pipeline</b> for presence, absence and variation of 61 OMP genes.</p><div class="chips"><span class="chip">WGS</span><span class="chip">Python</span><span class="chip">BLAST+</span></div></div>
+      <div><h4>[ Findings ]</h4><p><b>600+ novel alleles</b>. <i>hopC</i> and <i>horA</i> present in every isolate; <i>babC</i> and <i>hopU</i> absent from all.</p></div>
+      <div><h4>[ Significance ]</h4><p>Strong evolutionary pressure on OMPs (adaptation, immune evasion, resistance) and candidate vaccine and drug targets for high-prevalence regions.</p></div>
+    </div>
+  </article>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="ex-head">
+    <h2 class="rv">Expertise</h2>
+    <p class="rv">Comfortable at the <b>bench</b> and at the <b>terminal</b>, across a broad range of methods.</p>
+  </div>
+  <div class="ex-grid">
+    <ul class="ex-list rv">
+      <li class="on" data-img="0"><button>Neuropharmacology</button><div class="sub"><span>PTZ seizure model</span><span>Dose–response</span><span>Behavioural scoring</span></div></li>
+      <li data-img="1"><button>Molecular &amp; Biochemical Assays</button><div class="sub"><span>TAC / TOS</span><span>NF-κB expression</span><span>Statistics</span></div></li>
+      <li data-img="2"><button>Bioinformatics &amp; Genomics</button><div class="sub"><span>Whole-genome sequencing</span><span>Python</span><span>BLAST+</span><span>Allele analysis</span></div></li>
+      <li data-img="3"><button>Science Communication</button><div class="sub"><span>4 conference posters</span><span>Teaching assistant</span><span>Head writer, Primer Journal</span></div></li>
+    </ul>
+    <div class="ex-media rv" aria-hidden="true">
+      <img class="contain on" src="https://mahyar-abdi.github.io/images/seizure-project.jpg" alt="">
+      <img src="https://mahyar-abdi.github.io/images/epilepsy-conf.jpg" alt="">
+      <img class="contain" src="https://mahyar-abdi.github.io/images/hpylori-project.jpg" alt="">
+      <img class="contain" src="https://mahyar-abdi.github.io/images/primer-logo.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="approach">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="inner">
+    <span class="scroll-hint mono">Scroll</span>
+    <h2 class="rv">The Approach</h2>
+    <p class="sub rv">From a living model to a written result, every project moves through four steps.</p>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><div class="lb">[ MODEL ]</div><p>Design and run in-vivo experiments with clear controls and dose groups.</p><ul><li>PTZ-induced seizures</li><li>Wistar rats</li></ul></div>
+      <div class="step rv"><div class="n">02</div><div class="lb">[ MEASURE ]</div><p>Quantify behaviour, oxidative status and inflammatory gene expression.</p><ul><li>TAC / TOS</li><li>Nfkb1 expression</li></ul></div>
+      <div class="step rv"><div class="n">03</div><div class="lb">[ COMPUTE ]</div><p>Write scripts that screen whole genomes for genes and alleles at scale.</p><ul><li>Python + BLAST+</li><li>61 genes × 30 genomes</li></ul></div>
+      <div class="step rv"><div class="n">04</div><div class="lb">[ COMMUNICATE ]</div><p>Present results at congresses and explain science to a general audience.</p><ul><li>4 posters, 3 congresses</li><li>Teaching &amp; writing</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section class="talks" id="presentations">
+  <div class="top-row">
+    <h2 class="rv">Conference posters</h2>
+    <p class="rv">Four posters presented between 2024 and 2025. Click a card to view the certificate.</p>
+  </div>
+  <div class="talk-grid">
+    <article class="talk rv" tabindex="0" data-full="https://mahyar-abdi.github.io/images/bioinformatics-conf.jpg" data-cap="4th International Iranian Conference on Bioinformatics · Feb 2025">
+      <div class="th"><img src="https://mahyar-abdi.github.io/images/bioinformatics-conf.jpg" alt="" loading="lazy"></div>
+      <div class="when mono"><span>Feb 2025</span><span>Poster</span></div>
+      <h3>Distribution and allelic diversity of outer membrane proteins in <i>Helicobacter pylori</i>: implications for vaccine development</h3>
+      <p class="venue"><b>4th Int. Iranian Conference on Bioinformatics</b><br>University of Zanjan</p>
+    </article>
+    <article class="talk rv" tabindex="0" data-full="https://mahyar-abdi.github.io/images/epilepsy-conff.jpg" data-cap="21st Iranian Congress on Epilepsy · Oct 2024">
+      <div class="th"><img src="https://mahyar-abdi.github.io/images/epilepsy-conff.jpg" alt="" loading="lazy"></div>
+      <div class="when mono"><span>Oct 2024</span><span>Co-author</span></div>
+      <h3>Ketoprofen alleviates seizure by downregulating NF-κB gene expression in male Wistar rats</h3>
+      <p class="venue"><b>21st Iranian Congress on Epilepsy</b><br>Tehran</p>
+    </article>
+    <article class="talk rv" tabindex="0" data-full="https://mahyar-abdi.github.io/images/epilepsy-conf.jpg" data-cap="21st Iranian Congress on Epilepsy · Oct 2024">
+      <div class="th"><img src="https://mahyar-abdi.github.io/images/epilepsy-conf.jpg" alt="" loading="lazy"></div>
+      <div class="when mono"><span>Oct 2024</span><span>Co-author</span></div>
+      <h3>The attenuating effect of tolfenamic acid on NF-κB gene expression in the seizure model of male Wistar rats</h3>
+      <p class="venue"><b>21st Iranian Congress on Epilepsy</b><br>Tehran</p>
+    </article>
+    <article class="talk rv" tabindex="0" data-full="https://mahyar-abdi.github.io/images/biology-conf.jpg" data-cap="23rd National & 11th International Iranian Congress of Biology · Sep 2024">
+      <div class="th"><img src="https://mahyar-abdi.github.io/images/biology-conf.jpg" alt="" loading="lazy"></div>
+      <div class="when mono"><span>Sep 2024</span><span>Poster</span></div>
+      <h3>Ketoprofen reduced the intensity of seizure behavior in a PTZ-induced seizure model in male Wistar rats</h3>
+      <p class="venue"><b>23rd Nat. &amp; 11th Int. Iranian Congress of Biology</b><br>University of Tehran</p>
+    </article>
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section class="bgfaq" id="background">
+  <div class="rv">
+    <h2>Background, experience &amp; education</h2>
+    <p class="note">The short version of the CV. Open any line for details.</p>
+  </div>
+  <div class="acc rv">
+    <details open><summary><h3>Research Assistant · Shahid Beheshti University</h3><span class="d now"><span class="dot"></span>Jun 2023 – Now</span><span class="pm">+</span></summary><p class="a">Seizure pharmacology studies (ketoprofen, tolfenamic acid, NF-κB) and the <i>H. pylori</i> outer-membrane protein genomics project.</p></details>
+    <details><summary><h3>Teaching Assistant · Shahid Beheshti University</h3><span class="d">Sep 2024 – Sep 2025</span><span class="pm">+</span></summary><p class="a">Teaching assistant at Shahid Beheshti University.</p></details>
+    <details><summary><h3>Head Writer · Primer Journal</h3><span class="d">Jul 2021 – Nov 2023</span><span class="pm">+</span></summary><p class="a">Science writing and editorial work.</p></details>
+    <details><summary><h3>B.Sc. Biology · Shahid Beheshti University</h3><span class="d">Sep 2021 – Sep 2025</span><span class="pm">+</span></summary><p class="a">Tehran, Iran. Research interests: bioinformatics, neuroscience, molecular biology, structural biology and genomics.</p></details>
+    <details><summary><h3>Beyond the lab · Kaizen</h3><span class="d">Every day</span><span class="pm">+</span></summary><p class="a">Improve every day, even if it's only by 1%. Outside research: sports, trekking, photography (<a href="https://unsplash.com/@mahyar789" target="_blank" rel="noopener" style="color:var(--blue)">Unsplash</a>), writing and reading.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="cta-grid">
+    <h2 class="rv">Looking for a motivated researcher?</h2>
+    <div class="rv">
+      <p>I'm interested in graduate research in pharmacology, neuroscience and computational biology. If my work fits your lab, I'd be glad to hear from you.</p>
+      <ol>
+        <li><b>01</b>Email me about your lab and project</li>
+        <li><b>02</b>I'll send my CV and research summary</li>
+        <li><b>03</b>We schedule a short call</li>
+      </ol>
+      <a href="mailto:Mahyarr.Abdi789@gmail.com" class="btn">Email Mahyar <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="sheen" aria-hidden="true"></div>
+  <div class="f-top">
+    <div>
+      <ul class="f-menu">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#presentations">Posters</a></li>
+        <li><a href="#background">Background</a></li>
+      </ul>
+      <div class="socials">
+        <h4>Links</h4>
+        <div>
+          <a href="https://www.linkedin.com/in/mahyar-abdi" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/Mahyar-Abdi" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://unsplash.com/@mahyar789" target="_blank" rel="noopener">Unsplash ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-info">
+      <div><a href="mailto:Mahyarr.Abdi789@gmail.com">Mahyarr.Abdi789@gmail.com</a></div>
+      <div><p>Based in Tehran, Iran<br>Open to research worldwide</p></div>
+      <div><p>Tehran · <span id="clock">--:--</span></p></div>
+      <div><p>GMT + 3:30</p></div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span class="copy">©<span class="yr">2026</span></span>
+    <div class="f-word">Mahyar<br>Abdi</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button">Close</button>
+  <img alt="">
+  <p class="cap mono"></p>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+
+  /* header */
+  const hdr = document.getElementById('top'), mb = hdr.querySelector('.menu-btn');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 40), {passive:true});
+  mb.addEventListener('click', () => { const o = hdr.classList.toggle('open'); mb.textContent = o ? 'Close' : 'Menu'; mb.setAttribute('aria-expanded', o); });
+  hdr.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { hdr.classList.remove('open'); mb.textContent = 'Menu'; }));
+
+  /* pixel-mosaic cell (procedural) */
+  const pal = ['#2d87e4','#5b6cf0','#8a7bf2','#7fe0ff','#b8f0ff','#144372','#3fa3a0','#c9d8ff'];
+  function mosaic(cv, spikes, seed, animate){
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W/2, cy = H/2;
+    let s = seed; const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
+    const ph = Array.from({length:spikes}, () => rnd()*6.28), amp = Array.from({length:spikes}, () => .6 + rnd()*.6);
+    const cells = [];
+    for (let y=0;y<H;y++) for (let x=0;x<W;x++){
+      const dx=x-cx+.5, dy=y-cy+.5, r=Math.hypot(dx,dy)/(W/2), a=Math.atan2(dy,dx);
+      let edge = .34;
+      for (let k=0;k<spikes;k++){ const d = Math.cos(a - (k/spikes)*6.283 - ph[k]*.08); edge += Math.pow(Math.max(d,0), 26) * .62 * amp[k]; }
+      edge += Math.sin(a*7+ph[0])*.03;
+      if (r < edge && rnd() > Math.pow(r/edge, 3)*.55) cells.push([x,y,r/edge]);
+    }
+    const paint = () => {
+      ctx.clearRect(0,0,W,H);
+      for (const [x,y,t] of cells){
+        const i = t < .35 ? (rnd()<.5?5:0) : t < .7 ? Math.floor(rnd()*4) : 2 + Math.floor(rnd()*6);
+        ctx.fillStyle = pal[i % pal.length]; ctx.globalAlpha = t > .85 ? .55 + rnd()*.4 : 1;
+        ctx.fillRect(x,y,1,1);
+      }
+      ctx.globalAlpha = 1;
+    };
+    paint();
+    if (animate && !reduce) setInterval(paint, 900);
+  }
+  mosaic(document.getElementById('mark'), 6, 7, false);
+  mosaic(document.getElementById('cell'), 11, 42, true);
+
+  /* odometer numbers */
+  document.querySelectorAll('[data-odo]').forEach(el => {
+    const val = el.dataset.odo, suf = el.dataset.suffix || '';
+    el.innerHTML = '';
+    [...val].forEach(ch => {
+      const o = document.createElement('span'); o.className = 'odo';
+      const col = document.createElement('span');
+      for (let r=0;r<2;r++) for (let d=0; d<10; d++){ const i = document.createElement('i'); i.textContent = d; col.appendChild(i); }
+      o.appendChild(col); o.dataset.target = 10 + (+ch); el.appendChild(o);
+    });
+    if (suf){ const s = document.createElement('span'); s.textContent = suf; s.style.marginLeft = '.06em'; el.appendChild(s); }
+    el.setAttribute('aria-label', val + suf);
+  });
+  const roll = el => el.querySelectorAll('.odo').forEach((o,i) => {
+    const col = o.firstChild; col.style.transitionDelay = (i*120)+'ms';
+    col.style.transform = `translateY(-${o.dataset.target}em)`;
+  });
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.matches('[data-odo]')) roll(e.target); else e.target.querySelectorAll('[data-odo]').forEach(roll);
+    io.unobserve(e.target);
+  }), {threshold:.15});
+  document.querySelectorAll('.rv, .p-metrics [data-odo]').forEach(el => io.observe(el));
+
+  /* project tabs */
+  const tabs = document.querySelectorAll('.tabs button'), projects = document.querySelectorAll('.project');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const i = +t.dataset.p;
+    tabs.forEach(b => b.setAttribute('aria-selected', b === t));
+    projects.forEach(p => p.classList.toggle('on', +p.dataset.i === i));
+    document.getElementById('pIdx').textContent = i + 1;
+    projects[i].querySelectorAll('[data-odo]').forEach(el => setTimeout(() => roll(el), 200));
+  }));
+  document.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
+    const p = b.closest('.project'), o = p.classList.toggle('open');
+    b.setAttribute('aria-expanded', o); b.querySelector('.arr').textContent = o ? '↑' : '↓';
+  }));
+
+  /* expertise list */
+  const exItems = document.querySelectorAll('.ex-list li'), exImgs = document.querySelectorAll('.ex-media img');
+  exItems.forEach(li => {
+    const act = () => { exItems.forEach(x => x.classList.toggle('on', x === li)); exImgs.forEach((im,i) => im.classList.toggle('on', i === +li.dataset.img)); };
+    li.querySelector('button').addEventListener('click', act);
+    li.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && act());
+  });
+
+  /* lightbox */
+  const lb = document.getElementById('lb'), li = lb.querySelector('img'), lc = lb.querySelector('.cap'); let last;
+  const open = el => { last = el; li.src = el.dataset.full; li.alt = el.dataset.cap || ''; lc.textContent = el.dataset.cap || ''; lb.classList.add('open'); lb.querySelector('button').focus(); };
+  const close = () => { lb.classList.remove('open'); last?.focus(); };
+  document.querySelectorAll('[data-full]').forEach(el => {
+    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    el.addEventListener('click', () => open(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') open(el); });
+  });
+  lb.addEventListener('click', close); addEventListener('keydown', e => e.key === 'Escape' && close());
+
+  /* Tehran clock */
+  const ck = document.getElementById('clock');
+  const tick = () => ck.textContent = new Date().toLocaleString('en-US', {timeZone:'Asia/Tehran', hour:'2-digit', minute:'2-digit', weekday:'short', month:'short', day:'numeric'});
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طراحی وب‌سایت با هوش مصنوعی</title>
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ v2: rebuilt around two projects ============ -->
+
+<section class="slide hero" data-nometa>
+  <div class="meta"><span>MANSVR.IR · ACADEMIC TALK</span><span class="part">۱۴۰۵</span></div>
+  <div class="body">
+    <span class="kicker">Lead Product Design · AI-Assisted Web</span>
+    <h1>طراحی وب‌سایت<br>با کمک <span class="pixel">AI</span></h1>
+    <p class="lead" style="margin-top:36px">از <b>وایب کدینگ</b> تا <b>توسعه مبتنی بر مشخصات</b><br><span class="small muted">با دو پروژه واقعی: یک سایت شخصی و یک قابلیت مالی در تری‌پیلون</span></p>
+    <div style="margin-top:44px;display:flex;gap:16px;align-items:center">
+      <span class="pill">منصور مجیدی</span>
+      <span class="muted small en">mansvr.ir</span>
+    </div>
+  </div>
+  <aside class="notes"><p>معرفی کوتاه: سابقه طراحی محصول و تجربه ساخت تری‌پیلون. این ارائه هم تجربه عملی است و هم بر پایه پژوهش‌های منتشرشده.</p></aside>
+</section>
+
+<section class="slide" data-part="فهرست">
+  <span class="kicker">Contents</span>
+  <h2 style="margin-bottom:22px">فهرست</h2>
+  <nav class="toc"><a href="#5"><span class="no">01</span><span class="tt">استاتیک یا داینامیک؟<small>تفاوت دو نوع وب‌سایت با مثال</small></span><span class="pg">اسلاید ۵</span></a><a href="#10"><span class="no">02</span><span class="tt">ساخت وب‌سایت با وایب کدینگ<small>پروژه ۱: سایت شخصی یک پژوهشگر</small></span><span class="pg">اسلاید ۱۰</span></a><a href="#19"><span class="no">03</span><span class="tt">وقتی سایت داینامیک می‌شود<small>محصول، ریسک‌ها و خطر تازه</small></span><span class="pg">اسلاید ۱۹</span></a><a href="#25"><span class="no">04</span><span class="tt">از صفر تا صد: تری‌پیلون<small>پروژه ۲: فرایند ساخت محصول</small></span><span class="pg">اسلاید ۲۵</span></a><a href="#30"><span class="no">05</span><span class="tt">SDD با مثال واقعی<small>قابلیت «بدهی دستی واحد»</small></span><span class="pg">اسلاید ۳۰</span></a><a href="#42"><span class="no">06</span><span class="tt">اجایل در عمل<small>چرخه، اسکرام، کانبان، جیرا و ترلو</small></span><span class="pg">اسلاید ۴۲</span></a><a href="#54"><span class="no">07</span><span class="tt">مستندسازی و ابزارها<small>مارک‌داون، Obsidian و MkDocs</small></span><span class="pg">اسلاید ۵۴</span></a><a href="#58"><span class="no">✦</span><span class="tt">جمع‌بندی و تمرین<small>پاسخ پرسش‌ها، تمرین عملی، منابع</small></span><span class="pg">اسلاید ۵۸</span></a></nav>
+  <aside class="notes"><p>هر ردیف قابل کلیک است. ارائه دور دو پروژه واقعی می‌چرخد: یک سایت استاتیک با وایب کدینگ و یک قابلیت داینامیک با SDD.</p></aside>
+</section>
+
+<section class="slide" data-part="گزاره ارائه">
+  <div class="body">
+    <span class="kicker">Thesis</span>
+    <blockquote class="q">در گذشته یکی از خطرهای اصلی این بود که تیم نتواند چیزی را <b>به موقع</b> بسازد.<br>امروز خطر مهم‌تری وجود دارد: تیم ممکن است <mark>چیزی نادرست</mark> را با <b>سرعتی بسیار زیاد</b> بسازد، بدون آنکه در ابتدا متوجه نادرستی آن شود.</blockquote>
+    <div class="cite">— علیرضا ارومند، <b>«توسعه مبتنی بر مشخصات در عصر هوشواره»</b></div>
+  </div>
+  <div class="refs">[40] Oroumand, A. Spec-Driven Development in the Age of AI (in Persian) · supporting evidence: Boehm 1984 · Brooks 1987 · 2023–2025 studies</div>
+  <aside class="notes"><p>جمله را از کتاب «توسعه مبتنی بر مشخصات در عصر هوشواره» نوشته علیرضا ارومند بخوانید و توضیح ندهید. بگویید: «تا انتهای ارائه این ادعا را با پژوهش‌های منتشرشده پشتیبانی می‌کنیم.»</p><p>سه پشتوانه: تمایز Verification/Validation بوئم، پیچیدگی ذاتی/عرضی بروکس، و شواهد تجربی بخش ۳.</p></aside>
+</section>
+
+<section class="slide" data-part="پرسش‌های ارائه">
+  <span class="kicker">Research questions</span>
+  <h2>سه پرسش این ارائه</h2>
+  <div class="body">
+    <ol class="steps">
+      <li>هوش مصنوعی چه بخشی از ساخت وب‌سایت را <b>واقعاً آسان</b> کرده است؟</li>
+      <li>چه بخشی هنوز <b>دشوار</b> مانده است و چرا؟</li>
+      <li>چه <b>روش و ابزاری</b> لازم است تا با هوش مصنوعی «محصول درست» را بسازیم؟</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>ساختار: مسئله ← پرسش ← چارچوب نظری ← مطالعه موردی ← جمع‌بندی. در اسلاید جمع‌بندی به هر سه پرسش پاسخ مستقیم می‌دهیم.</p></aside>
+</section>
+
+<section class="slide dark" data-part="بخش 1">
+  <div class="body">
+    <div class="part-no">01</div>
+    <span class="kicker">Part one</span>
+    <h1>استاتیک یا داینامیک؟</h1>
+  </div>
+</section>
+
+<section class="slide" data-part="استاتیک یا داینامیک">
+  <span class="kicker">Static website</span>
+  <h2>وب‌سایت <mark>استاتیک</mark></h2>
+  <div class="cols w body" style="justify-content:start">
+    <ul class="list">
+      <li>صفحه‌ها <b>پیش از درخواست</b> ساخته شده‌اند و برای همه یکسان‌اند</li>
+      <li>فناوری: <bdi>HTML</bdi>، <bdi>CSS</bdi>، <bdi>JavaScript</bdi> سمت مرورگر</li>
+      <li>بدون پایگاه داده، احراز هویت و منطق سمت سرور</li>
+      <li>نسخه امروزی: <span class="en"><abbr class="tip" data-tip="معماری وب بر پایه JavaScript، API و Markup؛ صفحه‌ها از قبل ساخته و سریع تحویل داده می‌شوند.">JAMstack</abbr></span> و تولید صفحه در زمان <span class="en">Build</span></li>
+    </ul>
+    <div class="card">
+      <span class="tag">نمونه‌ها</span>
+      <ul class="list"><li>رزومه و پورتفولیو</li><li>صفحه فرود (Landing)</li><li>سایت مستندات (<abbr class="tip" data-tip="ابزاری که پوشه‌ای از فایل‌های مارک‌داون را به وب‌سایت مستندات تبدیل می‌کند.">MkDocs</abbr>)</li><li>همین ارائه!</li></ul>
+    </div>
+  </div>
+  <div class="refs">[36] Biilmann &amp; Hawksworth, 2019</div>
+  <aside class="notes"><p>سرور فقط فایل آماده را تحویل می‌دهد. سایت استاتیک لزوماً ساده نیست؛ سایت مستندات تری‌پیلون محتوای گسترده دارد ولی MkDocs آن را به صفحات استاتیک تبدیل می‌کند. منطق آن بسته و قابل پیش‌بینی است.</p></aside>
+</section>
+
+<section class="slide" data-part="استاتیک یا داینامیک">
+  <span class="kicker">Dynamic website</span>
+  <h2>وب‌سایت <mark>داینامیک</mark></h2>
+  <div class="cols w body" style="justify-content:start">
+    <ul class="list">
+      <li>محتوا <b>در لحظه درخواست</b> و بر اساس کاربر، داده و زمان ساخته می‌شود</li>
+      <li>اجزا: <span class="en"><abbr class="tip" data-tip="بخش سمت سرور: منطق برنامه، پایگاه داده و API که کاربر مستقیماً نمی‌بیند.">Backend</abbr></span>، پایگاه داده، <span class="en"><abbr class="tip" data-tip="رابط برنامه‌نویسی (Application Programming Interface): راهی که دو نرم‌افزار با آن داده رد و بدل می‌کنند.">API</abbr></span>، احراز هویت، نقش و دسترسی</li>
+      <li>سیستم <b>حالت (<abbr class="tip" data-tip="حالت: داده‌هایی که در طول زمان تغییر می‌کنند، مثل مانده حساب یا وضعیت یک درخواست.">State</abbr>)</b> دارد و رویدادها زنجیره می‌سازند</li>
+    </ul>
+    <div class="card">
+      <span class="tag">زنجیره یک رویداد</span>
+      <div class="flow" style="margin-top:6px"><span class="n">پرداخت</span><i>←</i><span class="n">تغییر مانده</span><i>←</i><span class="n">اعلان به مدیر</span><i>←</i><span class="n">گزارش مالی</span></div>
+      <p class="small" style="margin-top:20px">هر حالت جدید = مسیرهای خطا و حالت‌های مرزی تازه</p>
+    </div>
+  </div>
+  <aside class="notes"><p>نمونه‌ها: فروشگاه آنلاین، سامانه آموزشی دانشگاه، اپ مدیریت ساختمان. پیچیدگی اصلی در «حالت» است.</p></aside>
+</section>
+
+<section class="slide" data-part="استاتیک یا داینامیک">
+  <span class="kicker">Comparison</span>
+  <h2>مقایسه در یک نگاه</h2>
+  <div class="body">
+    <table class="t">
+      <tr><th>معیار</th><th>استاتیک</th><th>داینامیک</th></tr>
+      <tr><td>محتوا</td><td>ثابت، یکسان برای همه</td><td>وابسته به کاربر و داده</td></tr>
+      <tr><td>حالت (<abbr class="tip" data-tip="حالت: داده‌هایی که در طول زمان تغییر می‌کنند، مثل مانده حساب یا وضعیت یک درخواست.">State</abbr>)</td><td>ندارد</td><td>دارد و مدام تغییر می‌کند</td></tr>
+      <tr><td>کاربر و نقش</td><td>ندارد</td><td>ورود، نقش، سطح دسترسی</td></tr>
+      <tr><td>سطح حمله امنیتی</td><td>کوچک</td><td>بزرگ: داده، احراز هویت، <abbr class="tip" data-tip="رابط برنامه‌نویسی (Application Programming Interface): راهی که دو نرم‌افزار با آن داده رد و بدل می‌کنند.">API</abbr></td></tr>
+      <tr><td>نگهداری</td><td>کم</td><td>مداوم: پشتیبان‌گیری، به‌روزرسانی، پایش</td></tr>
+      <tr><td>خطاها</td><td>معمولاً <b>قابل‌دیدن</b></td><td>گاهی <mark>پنهان و دیر آشکار</mark></td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>ردیف آخر به گزاره ارائه وصل است: در سایت استاتیک خطا دیده می‌شود (دکمه کج است). در سیستم داینامیک خطا ممکن است ماه‌ها پنهان بماند؛ مثل محاسبه نادرست بدهی یا دسترسی نقشی که نباید داده‌ای را ببیند.</p></aside>
+</section>
+
+<section class="slide" data-part="استاتیک یا داینامیک">
+  <span class="kicker">Quick quiz</span>
+  <h2>این‌ها استاتیک‌اند یا داینامیک؟</h2>
+  <div class="body">
+    <div class="quiz">
+      <details><summary>سایت شخصی یک پژوهشگر<small>رزومه، پژوهش‌ها، راه تماس</small></summary><span class="ans s">استاتیک</span><p>محتوا برای همه یکسان است و فقط گاهی به‌روز می‌شود. پروژه ۱ همین است.</p></details>
+      <details><summary>فروشگاه اینترنتی<small>سبد خرید، موجودی، پرداخت</small></summary><span class="ans d">داینامیک</span><p>سبد هر کاربر فرق دارد و موجودی لحظه‌به‌لحظه تغییر می‌کند.</p></details>
+      <details><summary>سامانه انتخاب واحد دانشگاه<small>ورود، ظرفیت کلاس، نمره</small></summary><span class="ans d">داینامیک</span><p>نقش (دانشجو، استاد، آموزش)، داده و قواعد پیچیده دارد.</p></details>
+      <details><summary>صفحه معرفی یک همایش<small>برنامه، سخنران‌ها، نقشه</small></summary><span class="ans s">استاتیک</span><p>اگر فرم ثبت‌نام اضافه شود، همان بخش داینامیک می‌شود.</p></details>
+      <details><summary>سایت مستندات تری‌پیلون<small>صدها صفحه مارک‌داون</small></summary><span class="ans s">استاتیک</span><p>بزرگ است، اما <bdi class="en">MkDocs</bdi> آن را از قبل به صفحه‌های ثابت تبدیل می‌کند.</p></details>
+      <details><summary>اپ مدیریت ساختمان تری‌پیلون<small>شارژ، بدهی، اعلان</small></summary><span class="ans d">داینامیک</span><p>داده مالی، ده نقش مختلف و رویدادهای زنجیره‌ای. پروژه ۲ همین است.</p></details>
+    </div>
+    <p class="small" style="margin-top:22px">روی هر کارت کلیک کنید تا جواب باز شود. معیار ساده: <b>آیا صفحه برای هر کاربر یا هر لحظه فرق می‌کند؟</b></p>
+  </div>
+  <aside class="notes"><p>از حضار بپرسید و بعد کارت را باز کنید. این دو پروژه در ادامه ارائه دو مثال اصلی ما هستند.</p></aside>
+</section>
+
+<section class="slide dark" data-part="بخش 2">
+  <div class="body">
+    <div class="part-no">02</div>
+    <span class="kicker">Part two · Project 1</span>
+    <h1>ساخت وب‌سایت با <span class="pixel">VIBE</span> کدینگ</h1>
+    <p class="lead" style="margin-top:20px">پروژه ۱: سایت شخصی یک پژوهشگر</p>
+  </div>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Vibe coding · Karpathy · Feb 2025</span>
+  <h2>وایب کدینگ</h2>
+  <div class="cols w body">
+    <div>
+      <p class="lead">برنامه‌نویسی با گفت‌وگو با AI، تا جایی که «فراموش کنی کد اصلاً وجود دارد»</p>
+      <ul class="list" style="margin-top:16px">
+        <li>واژه سال ۲۰۲۵ دیکشنری <b>کالینز</b></li>
+        <li>مناسب برای: نمونه اولیه، ایده‌سنجی، سایت استاتیک، ابزار شخصی</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag blue en">Sarkar &amp; Drosos · PPIG 2025</span>
+      <p>تحلیل ویدیوهای واقعی وایب کدینگ: تخصص برنامه‌نویسی <b>حذف نمی‌شود</b>؛ به سمت <mark>مدیریت زمینه</mark> و <mark>قضاوت کیفیت کد</mark> جابه‌جا می‌شود.</p>
+    </div>
+  </div>
+  <div class="refs">[19] Karpathy 2025 · [20] Sarkar &amp; Drosos 2025 · [21] Collins 2025</div>
+  <aside class="notes"><p>یافته Sarkar و Drosos نشان می‌دهد حتی در وایب کدینگ هم دانش برنامه‌نویسی لازم است، فقط شکلش عوض می‌شود.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">No technical barrier</span>
+  <h2>مهارت کلیدی جابه‌جا شده است</h2>
+  <div class="cols body">
+    <div>
+      <p class="lead">از «نوشتن کد» به <mark>«توصیف دقیق خواسته»</mark></p>
+      <div class="card" style="margin-top:24px">
+        <span class="tag blue en">Peng et al., 2023</span>
+        <p>برنامه‌نویسانی که از GitHub Copilot استفاده کردند، یک وظیفه مشخص را <b>۵۵٫۸٪</b> سریع‌تر انجام دادند؛ کاری با تعریف روشن و نتیجه قابل‌بررسی، درست مثل سایت استاتیک.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>اما همچنان مسئولیت شماست:</h3>
+      <ul class="list">
+        <li><b>دسترس‌پذیری</b> طبق <span class="en"><abbr class="tip" data-tip="رهنمودهای دسترس‌پذیری محتوای وب (W3C): استاندارد جهانی برای این‌که وب برای افراد دارای معلولیت هم قابل‌استفاده باشد.">WCAG</abbr> 2.2</span></li>
+        <li><b>کارایی و سئو</b>: سرعت، ساختار معنایی</li>
+        <li><b>حق نشر</b>: الگوبرداری از ایده، نه کپی محتوا و کد</li>
+      </ul>
+    </div>
+  </div>
+  <div class="refs">[4] Peng et al., 2023 · [37] W3C, 2023</div>
+  <aside class="notes"><p>ادعای «بدون دانش خاص» برای سایت استاتیک تقریباً درست است؛ یعنی بدون دانش برنامه‌نویسی. اما سه مسئولیت باقی است: دسترس‌پذیری، کارایی و سئو، و حق نشر.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Project 1 · brief</span>
+  <h2>پروژه ۱: سایت شخصی یک پژوهشگر</h2>
+  <div class="cols w body">
+    <div>
+      <ul class="list">
+        <li><b>مشتری:</b> ماهیار عبدی، دانش‌آموخته زیست‌شناسی و دستیار پژوهشی</li>
+        <li><b>هدف:</b> معرفی پژوهش‌ها به استادان و گروه‌های پژوهشی</li>
+        <li><b>نوع سایت:</b> استاتیک، تک‌صفحه‌ای، بدون بک‌اند</li>
+        <li><b>روش:</b> وایب کدینگ؛ گفت‌وگو با AI و اصلاح بخش‌به‌بخش</li>
+        <li><b>خروجی:</b> یک فایل HTML حدود <span class="num">۴۹</span> کیلوبایت</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">ورودی‌هایی که به AI دادیم</span>
+      <ul class="list"><li>متن رزومه و فهرست پژوهش‌ها</li><li>یک سایت مرجع برای حس و چیدمان</li><li>رنگ، فونت و لحن</li><li>عکس‌ها از سایت فعلی خودش</li></ul>
+    </div>
+  </div>
+  <aside class="notes"><p>این سایت در روز ارائه قبلی ساخته شد. در اسلاید بعد روش کار را می‌بینیم و بعد خود نتیجه را.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Workflow</span>
+  <h2>روش کار در پنج قدم</h2>
+  <div class="body">
+    <ol class="steps">
+      <li><b>پژوهش و الگو:</b> چند سایت مرجع با گرافیک و محتوای مشابه</li>
+      <li><b>توصیف:</b> مخاطب، هدف، بخش‌ها، رنگ، فونت و حس کلی</li>
+      <li><b>پرامپت:</b> تصویر یا لینک نمونه + توصیف</li>
+      <li><b>تکرار:</b> اصلاح بخش به بخش</li>
+      <li><b>بازبینی و انتشار:</b> نمای موبایل، دسترس‌پذیری، سرعت</li>
+    </ol>
+  </div>
+  <div class="refs">[10] Ries, 2011</div>
+  <aside class="notes"><p>این روند یک چرخه تکراری کوچک است: بساز، ببین، اصلاح کن؛ همان ایده «ساخت، سنجش، یادگیری» که در بخش اجایل می‌بینیم. این‌جا نتیجه هر دور فوراً با چشم قابل ارزیابی است.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Prompt anatomy · Project 1</span>
+  <h2>پرامپت همین پروژه</h2>
+  <div class="cols w body">
+<pre class="code fa" style="font-size:19px"><span class="c">// مخاطب و هدف</span>
+یک وب‌سایت شخصی تک‌صفحه‌ای انگلیسی برای ماهیار عبدی،
+دانش‌آموخته زیست‌شناسی دانشگاه شهید بهشتی، بساز.
+مخاطب: استادان و گروه‌های پژوهشی برای همکاری.
+<span class="c">// اجزا و سبک</span>
+بخش‌ها: معرفی، در یک نگاه، پژوهش‌ها، مهارت‌ها،
+روش کار، پوسترهای کنفرانس، سوابق، تماس.
+سبک: علمی و مینیمال، سرمه‌ای و آبی یخی، تایپ درشت.
+<span class="c">// مرجع و قید</span>
+چیدمان: الهام از [سایت مرجع]، بدون کپی محتوا.
+الزامات: موبایل، دسترس‌پذیری، یک فایل HTML.</pre>
+    <div class="card">
+      <h3>ساختار یک پرامپت خوب</h3>
+      <div class="flow" style="margin-top:10px">
+        <span class="n">مخاطب</span><span class="n">هدف</span><span class="n">اجزا</span><span class="n">سبک</span><span class="n">مرجع</span><span class="n hl">قید و الزام</span>
+      </div>
+      <p class="small" style="margin-top:22px">این خودش یک <b>مشخصات (<abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr>)</b> کوچک است.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>این متن، بازنویسی‌شده‌ی خواسته‌های پروژه در قالب یک پرامپت است تا ساختار را ببینیم؛ در عمل با چند پیام پشت‌سرهم ساخته شد.</p><p>هرچه پرامپت به مشخصات نزدیک‌تر باشد، خروجی بهتر است. این نکته پیش‌درآمد بخش SDD است.</p><p>اگر وقت هست: دموی زنده ۲ تا ۳ دقیقه. بگویید همین ارائه هم با هوش مصنوعی ساخته شده.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Project 1 · result</span>
+  <h2>نتیجه: یک سایت واقعی</h2>
+  <div class="cols w body" style="grid-template-columns:1.6fr 1fr;gap:48px">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>samples/vibe-site/index.html</span></div>
+      <div class="view"><iframe src="samples/vibe-site/index.html" loading="lazy" tabindex="-1" title="نمونه سایت وایب کدینگ"></iframe></div>
+    </div>
+    <div>
+      <p>بخش‌ها: معرفی، در یک نگاه، آمار، پژوهش‌ها، مهارت‌ها، روش کار، پوسترها، سوابق و تماس.</p>
+      <p class="small">حالت موبایل، منوی کشویی، انیمیشن ملایم و لینک «پرش به محتوا» هم دارد.</p>
+      <a class="btn" href="samples/vibe-site/index.html" target="_blank">باز کردن سایت ↗</a>
+    </div>
+  </div>
+  <aside class="notes"><p>روی دکمه بزنید و سایت را در تب جدید نشان دهید. کمی اسکرول کنید و نمای موبایل را هم نشان دهید.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Project 1 · review before publish</span>
+  <h2>بازبینی قبل از انتشار</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>پرسش</th><th>در این پروژه</th><th>نتیجه</th></tr>
+      <tr><td>در موبایل درست دیده می‌شود؟</td><td>چیدمان تک‌ستونه و دکمه منو در عرض کم</td><td><span class="tag ok">بله</span></td></tr>
+      <tr><td>با کیبورد قابل استفاده است؟</td><td>لینک «پرش به محتوا» و حاشیه فوکوس</td><td><span class="tag ok">بله</span></td></tr>
+      <tr><td>تصویرها متن جایگزین دارند؟</td><td>عکس پروفایل با توضیح متنی</td><td><span class="tag ok">بله</span></td></tr>
+      <tr><td>سریع بارگذاری می‌شود؟</td><td>فونت‌ها و عکس‌ها از سرورهای بیرونی می‌آیند</td><td><span class="tag bad">قابل بهبود</span></td></tr>
+      <tr><td>محتوا مال خودمان است؟</td><td>متن و عکس از خود مشتری؛ از مرجع فقط الهام</td><td><span class="tag ok">بله</span></td></tr>
+    </table>
+    <p class="small" style="margin-top:20px">AI کد را نوشت؛ <b>این چک‌لیست را ما باید اجرا کنیم.</b></p>
+  </div>
+  <aside class="notes"><p>این همان سه مسئولیت اسلاید قبل است: دسترس‌پذیری، کارایی، حق نشر. در سایت استاتیک خطاها قابل‌دیدن‌اند، پس وایب کدینگ این‌جا خوب جواب می‌دهد.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۱: وایب کدینگ">
+  <span class="kicker">Limits in product work</span>
+  <h2>وایب کدینگ در ساخت محصول</h2>
+  <div class="cols body">
+    <ul class="list">
+      <li>تصمیم‌ها در <b>تاریخچه گفت‌وگو</b> گم می‌شوند</li>
+      <li>هر پرامپت تازه ممکن است تصمیم قبلی را <b>بی‌صدا بشکند</b></li>
+      <li>معیار «درست» تعریف نشده؛ فقط «به نظر کار می‌کند»</li>
+      <li>حافظه پروژه = <b>پنجره زمینه مدل</b></li>
+    </ul>
+    <div class="card center" style="display:flex;flex-direction:column;justify-content:center;min-height:300px">
+      <p class="lead" style="margin:0">وایب کدینگ بد نیست؛<br><b>ابزار درستی است برای کار اشتباه</b></p>
+    </div>
+  </div>
+  <aside class="notes"><p>این‌ها با چهار ریسک کیگن و یافته‌های Perry و METR هم‌خوان‌اند.</p></aside>
+</section>
+
+<section class="slide dark" data-part="بخش 3">
+  <div class="body">
+    <div class="part-no">03</div>
+    <span class="kicker">Part three</span>
+    <h1>وقتی سایت داینامیک می‌شود</h1>
+    <p class="lead" style="margin-top:20px">داینامیک = محصول · و خطر تازه</p>
+  </div>
+</section>
+
+<section class="slide" data-part="محصول و خطر جدید">
+  <span class="kicker">Brooks · No Silver Bullet · 1987</span>
+  <h2>پیچیدگی <mark>ذاتی</mark> و <b>عرضی</b></h2>
+  <div class="cols body">
+    <div class="card">
+      <span class="tag ok en">AI reduces this</span>
+      <h3>پیچیدگی عرضی (Accidental)</h3>
+      <p>دشواری ابزار و پیاده‌سازی: نوشتن کد، سینتکس، پیکربندی</p>
+    </div>
+    <div class="card">
+      <span class="tag bad en">Still ours</span>
+      <h3>پیچیدگی ذاتی (Essential)</h3>
+      <p>دشواری خود مسئله: مفاهیم، قواعد، روابط، حالت‌ها</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:8px;border-color:var(--ink)">
+    <span class="tag">مثال از تری‌پیلون</span>
+    <p style="margin:0">مستأجر خانه را تخلیه کرده و بابت خسارت درِ پارکینگ <b>۲ میلیون تومان</b> بدهکار است؛ اما دیگر در اپ نیست. <mark>این بدهی را چه کسی باید بپردازد؟</mark> هیچ مدل هوش مصنوعی جواب این را نمی‌داند؛ این یک <b>تصمیم محصول</b> است. جوابش را در بخش ۵ می‌بینیم.</p>
+  </div>
+  <div class="refs">[1] Brooks, F. P. (1987). No Silver Bullet. Computer, 20(4)</div>
+  <aside class="notes"><p>بروکس استدلال کرد هیچ فناوری واحدی بهره‌وری را چند برابر نمی‌کند، چون دشواری اصلی در «ساختار مفهومی» است. سایت استاتیک تقریباً پیچیدگی ذاتی ندارد. سیستم داینامیک پر از آن است: اگر مستأجر عوض شد، بدهی قبلی با کیست؟ هیچ مدلی بدون تصمیم ما این را نمی‌داند.</p></aside>
+</section>
+
+<section class="slide" data-part="محصول و خطر جدید">
+  <span class="kicker">Cagan · Four product risks · 2017</span>
+  <h2>چهار ریسک محصول</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>ریسک</th><th>پرسش</th><th>دانش لازم</th><th>نقش AI</th></tr>
+      <tr><td>ارزش <span class="en muted">Value</span></td><td>آیا کاربر آن را می‌خواهد؟</td><td>کشف محصول، مهندسی نیازمندی</td><td><span class="tag bad">با ما</span></td></tr>
+      <tr><td>کاربردپذیری <span class="en muted">Usability</span></td><td>آیا می‌تواند استفاده کند؟</td><td>طراحی تجربه کاربری</td><td><span class="tag bad">با ما</span></td></tr>
+      <tr><td>امکان‌پذیری <span class="en muted">Feasibility</span></td><td>آیا ساختنی است؟</td><td>معماری، داده، کد، آزمون، امنیت</td><td><span class="tag ok">کمک می‌کند</span></td></tr>
+      <tr><td>پایداری <span class="en muted">Viability</span></td><td>آیا برای کسب‌وکار درست است؟</td><td>کسب‌وکار، حقوقی، عملیات</td><td><span class="tag bad">با ما</span></td></tr>
+    </table>
+    <p class="small" style="margin-top:22px">به زبان ساده: AI بیشتر در «ساختنی است؟» کمک می‌کند. سه پرسش دیگر را باید خودمان جواب بدهیم.</p>
+  </div>
+  <div class="refs">[8] Cagan, M. (2017). Inspired · [9] SWEBOK v4</div>
+  <aside class="notes"><p>جمع‌بندی: «برای سایت داینامیک کمی دانش مهندسی نرم‌افزار لازم است تا خروجی AI را بفهمیم و بازبینی کنیم، و دانش کشف و طراحی محصول تا بدانیم چه چیزی باید ساخت. تحویل به پروداکشن بخشی از همین مهندسی است.»</p></aside>
+</section>
+
+<section class="slide" data-part="محصول و خطر جدید">
+  <span class="kicker">Boehm · V&amp;V · 1984</span>
+  <h2>درست ساختن ≠ ساختن چیز درست</h2>
+  <div class="cols body">
+    <div class="card">
+      <span class="tag ok en"><abbr class="tip" data-tip="وارسی: آیا محصول را «درست» می‌سازیم؟ یعنی مطابق مشخصات.">Verification</abbr></span>
+      <h3>آیا محصول را <b>درست</b> می‌سازیم؟</h3>
+      <p>مطابق مشخصات · AI این‌جا قوی است</p>
+    </div>
+    <div class="card">
+      <span class="tag bad en"><abbr class="tip" data-tip="اعتبارسنجی: آیا «محصول درست» را می‌سازیم؟ یعنی مطابق نیاز واقعی کاربر.">Validation</abbr></span>
+      <h3>آیا محصول <mark>درست</mark> را می‌سازیم؟</h3>
+      <p>مطابق نیاز واقعی · این‌جا با ماست</p>
+    </div>
+  </div>
+  <div class="card" style="display:flex;align-items:center;gap:36px">
+    <div style="font-family:var(--en);font-size:84px;font-weight:300;line-height:1">~100×</div>
+    <p style="margin:0">هزینه رفع مشکل <b>پس از تحویل</b> در برابر رفع آن در مرحله نیازمندی و طراحی</p>
+  </div>
+  <div class="refs">[2] Boehm, 1984 · [3] Boehm &amp; Basili, 2001</div>
+  <aside class="notes"><p>گزاره ما در واقع این است: AI ظرفیت ساخت و Verification را بالا برده، اما بدون Validation فقط سریع‌تر به سمت محصول نادرست می‌رویم. هرچه سریع‌تر بسازیم، تصمیم‌های نادرست سریع‌تر روی هم انباشته می‌شوند.</p></aside>
+</section>
+
+<section class="slide" data-part="محصول و خطر جدید">
+  <span class="kicker">Empirical evidence · 2022–2025</span>
+  <h2>شواهد تجربی</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>پژوهش</th><th>یافته</th></tr>
+      <tr><td class="en">Peng et al. 2023</td><td>برنامه‌نویسان با Copilot یک وظیفه مشخص را <span class="num">۵۵٫۸٪</span> سریع‌تر انجام دادند</td></tr>
+      <tr><td class="en">Pearce et al. · IEEE S&amp;P 2022</td><td>در سناریوهای حساس، حدود <span class="num">۴۰٪</span> کدهای تولیدشده آسیب‌پذیر بودند</td></tr>
+      <tr><td class="en">Perry et al. · ACM CCS 2023</td><td>کاربران دارای دستیار AI کد <b>ناامن‌تری</b> نوشتند، اما <mark>مطمئن‌تر بودند</mark> که کدشان امن است</td></tr>
+      <tr><td class="en">METR 2025</td><td>توسعه‌دهندگان باتجربه <span class="num">۱۹٪</span> کندتر شدند، اما باور داشتند <mark><span class="num">۲۰٪</span> سریع‌تر</mark> شده‌اند</td></tr>
+      <tr><td class="en">DORA 2024</td><td>با افزایش استفاده از AI، پایداری تحویل نرم‌افزار حدود <span class="num">۷٫۲٪</span> کاهش یافت (تخمینی)</td></tr>
+    </table>
+  </div>
+  <div class="refs">[4] Peng 2023 · [38] Pearce 2022 · [5] Perry 2023 · [6] Becker et al. (METR) 2025 · [7] DORA 2024</div>
+  <aside class="notes"><p>روی Perry و METR تأکید کنید: دقیقاً «بدون آنکه متوجه شود». در هر دو، بین ادراک و واقعیت فاصله بود.</p><p>محدودیت‌ها: METR فقط ۱۶ توسعه‌دهنده و ابزارهای اوایل ۲۰۲۵ را سنجید و نویسندگان تعمیم را رد می‌کنند. DORA در ۲۰۲۵ بهبود سرعت را گزارش کرد، اما نگرانی پایداری باقی است.</p><p>نتیجه منصفانه: AI سرعت را بالا می‌برد، اما بدون ساختار، کیفیت و درک ما از وضعیت واقعی را تضمین نمی‌کند.</p></aside>
+</section>
+
+<section class="slide" data-part="محصول و خطر جدید">
+  <span class="kicker">So what now?</span>
+  <h2>راه‌حل کند کردن نیست؛ <mark>جهت</mark> و <mark>بازخورد</mark> است</h2>
+  <div class="cols c3 body">
+    <div class="card"><span class="tag en">Agile</span><h3>اجایل</h3><p>چرخه‌های کوتاه بازخورد برای <abbr class="tip" data-tip="اعتبارسنجی: آیا «محصول درست» را می‌سازیم؟ یعنی مطابق نیاز واقعی کاربر.">Validation</abbr> مداوم</p></div>
+    <div class="card"><span class="tag en"><abbr class="tip" data-tip="توسعه مبتنی بر مشخصات (Spec-Driven Development): اول مشخصات مکتوب نوشته می‌شود و کد از روی آن ساخته می‌شود.">SDD</abbr></span><h3>توسعه مبتنی بر مشخصات</h3><p>مشخصات مکتوب به‌عنوان منبع حقیقت برای AI</p></div>
+    <div class="card"><span class="tag en">Docs</span><h3>مستندسازی ساختاریافته</h3><p>حافظه مشترک تیم و هوش مصنوعی</p></div>
+  </div>
+</section>
+
+<section class="slide dark" data-part="بخش 4">
+  <div class="body">
+    <div class="part-no">04</div>
+    <span class="kicker">Part four · Project 2</span>
+    <h1>از صفر تا صد: <span class="pixel">TRIPYLON</span></h1>
+    <p class="lead" style="margin-top:20px">پروژه ۲: یک اپ واقعی مدیریت ساختمان</p>
+  </div>
+</section>
+
+<section class="slide" data-part="پروژه ۲: تری‌پیلون">
+  <span class="kicker">Case study</span>
+  <h2>تری‌پیلون</h2>
+  <div class="cols w body">
+    <div>
+      <p class="lead">پلتفرم <b>موبایل‌فرست</b> مدیریت ساختمان و مجتمع مسکونی</p>
+      <p class="small">نام از «سه‌درگاه»، تالار شورای تخت‌جمشید؛ نماد تصمیم جمعی</p>
+      <div class="flow" style="margin-top:18px">
+        <span class="n">ساکن</span><span class="n">مالک</span><span class="n">مستأجر</span><span class="n">مدیر</span><span class="n">حسابدار</span><span class="n">لابی‌من</span><span class="n">نگهبان</span><span class="n">تعمیرکار</span><span class="n">مشاور املاک</span><span class="n">ادمین</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>چرا این مورد؟</h3>
+      <ul class="list"><li>نقش‌های زیاد</li><li>داده مالی</li><li>گردش‌کار چندنقشی</li><li>دسترسی‌های ظریف</li></ul>
+      <p class="small">پیچیدگی ذاتی بالا + هر چهار ریسک</p>
+    </div>
+  </div>
+  <aside class="notes"><p>حوزه‌ها: شارژ و پرداخت، تعمیرات، رزرو، مهمان، بسته‌ها، اطلاعیه‌ها، اسناد، رأی‌گیری.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۲: تری‌پیلون">
+  <span class="kicker">Documentation layers ↔ academic models</span>
+  <h2>لایه‌های مستندات</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>لایه</th><th>محتوا</th><th>مدل علمی</th></tr>
+      <tr><td>۱. فرضیات محصول</td><td>مسئله، کاربر، بازار، کسب‌وکار، نقش‌ها</td><td class="en">Lean UX · Four risks</td></tr>
+      <tr><td>۲. مدل‌های دامنه</td><td>موجودیت‌ها و روابط</td><td class="en">Domain-Driven Design</td></tr>
+      <tr><td>۳. طراحی ماژول‌ها</td><td>طراحی انتها‌به‌انتهای هر ماژول</td><td class="en">ISO 29148 · ISO 9241-210</td></tr>
+      <tr><td>۴. ماتریس نقش × ماژول</td><td>چه کسی به چه چیزی دسترسی دارد</td><td class="en"><abbr class="tip" data-tip="کنترل دسترسی مبتنی بر نقش (Role-Based Access Control): دسترسی به نقش‌ها داده می‌شود، نه به تک‌تک افراد.">RBAC</abbr></td></tr>
+      <tr><td>۵. معماری محصول</td><td>چه کسی؟ با چه؟ کجا؟ چه کاری؟ چه ارزشی؟</td><td class="en">User · Object · Flow · Value</td></tr>
+      <tr><td>۶. دامنه کامل</td><td>نقشه بلندمدت حوزه‌ها</td><td class="en">Roadmap</td></tr>
+      <tr><td>۷. مستندات فنی</td><td>بک‌اند، فرانت‌اند، موبایل و تصمیم‌های معماری (<bdi><abbr class="tip" data-tip="ثبت تصمیم معماری (Architecture Decision Record): سند کوتاهی از یک تصمیم فنی مهم، دلیل آن و پیامدهایش.">ADR</abbr></bdi>)</td><td class="en">Architecture Decision Records</td></tr>
+    </table>
+  </div>
+  <div class="refs">[28] Gothelf &amp; Seiden 2013 · [29] Evans 2003 · [24] ISO 29148 · [31] ISO 9241-210 · [30] Sandhu 1996 · [32] Nygard 2011</div>
+  <aside class="notes"><p>مهم‌ترین اسلاید مطالعه موردی: روال تجربی ما با مدل‌های علمی منطبق است. مدل دامنه همان «زبان فراگیر» اوانز است: واژه‌نامه مشترک بین تیم و AI. ماتریس نقش‌ها پیاده‌سازی عملی RBAC است. فرضیات همان رویکرد Lean UX است.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۲: تری‌پیلون">
+  <span class="kicker">Module design process</span>
+  <h2>طراحی هر ماژول در هفت مرحله</h2>
+  <div class="body">
+    <div class="flow">
+      <span class="n hl">هدف و محدوده</span><i>←</i><span class="n">User Flow</span><i>←</i><span class="n">Workflow و وضعیت‌ها</span><i>←</i><span class="n">دسترسی‌ها</span><i>←</i><span class="n">اعلان‌ها</span><i>←</i><span class="n">خطاها و موارد خاص</span><i>←</i><span class="n hl">وایرفریم</span>
+    </div>
+    <div class="cols" style="margin-top:40px">
+      <div class="card"><span class="tag en">User Flow</span><p>مسیر و اقدام‌های <b>کاربر</b>: «ثبت درخواست»، «پیگیری»</p></div>
+      <div class="card"><span class="tag blue en">Workflow = <abbr class="tip" data-tip="حالت: داده‌هایی که در طول زمان تغییر می‌کنند، مثل مانده حساب یا وضعیت یک درخواست.">State</abbr> machine</span><p>چرخه عمر <b>داده</b>: ثبت‌شده ← ارجاع‌شده ← در حال انجام ← انجام‌شده ← بسته</p></div>
+    </div>
+  </div>
+  <div class="refs">[39] Harel 1987 (Statecharts) · [31] ISO 9241-210:2019</div>
+  <aside class="notes"><p>هر مرحله در تری‌پیلون یک استاندارد مکتوب دارد. تفکیک User Flow و Workflow ریشه علمی دارد: Workflow یک ماشین حالت است (Statecharts هارل، بعدها UML). ترتیب «رفتار پیش از صفحه» با ISO 9241-210 هم‌خوان است.</p></aside>
+</section>
+
+<section class="slide" data-part="پروژه ۲: تری‌پیلون">
+  <span class="kicker">Definition of Done</span>
+  <h2>تعریف «آماده تحویل»</h2>
+  <div class="cols w body">
+    <ul class="list" style="font-size:24px">
+      <li>هدف، مخاطب، دامنه و سناریوها تأیید شده</li>
+      <li>مسیر اصلی، جایگزین و حالت‌های مرزی ثبت شده</li>
+      <li>وضعیت‌ها، گذارها و مالک هر تغییر روشن است</li>
+      <li>نقش‌ها و مجوزها با مدل دسترسی سازگارند</li>
+      <li>اعلان‌ها، خطاها و روش بازیابی تعریف شده</li>
+      <li>وایرفریم: اصلی، خالی، بارگذاری، خطا، عدم دسترسی</li>
+      <li>تطبیق با کامپوننت‌های دیزاین‌سیستم <span class="en">(<abbr class="tip" data-tip="ابزاری برای نمایش، آزمون و مستندسازی کامپوننت‌های رابط کاربری به‌صورت جداگانه.">Storybook</abbr>)</span></li>
+    </ul>
+    <div class="card">
+      <p>AI همیشه چیزی تحویل می‌دهد که <b>«به نظر تمام است»</b>.</p>
+      <p><abbr class="tip" data-tip="تعریف «انجام‌شده»: معیار مشترک و مکتوب تیم برای این‌که یک کار واقعاً تمام شده است.">Definition of Done</abbr> مکتوب، معیار <abbr class="tip" data-tip="اعتبارسنجی: آیا «محصول درست» را می‌سازیم؟ یعنی مطابق نیاز واقعی کاربر.">Validation</abbr> است تا «به نظر تمام» با <mark>«واقعاً تمام»</mark> اشتباه نشود.</p>
+    </div>
+  </div>
+  <div class="refs">[14] Schwaber &amp; Sutherland (2020). The Scrum Guide</div>
+</section>
+
+<section class="slide dark" data-part="بخش 5">
+  <div class="body">
+    <div class="part-no">05</div>
+    <span class="kicker">Part five · worked example</span>
+    <h1><span class="pixel">SDD</span> با مثال واقعی</h1>
+    <p class="lead" style="margin-top:20px">قابلیت «بدهی دستی واحد» از مسئله تا آزمون</p>
+  </div>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Spec-Driven Development</span>
+  <h2>توسعه مبتنی بر مشخصات</h2>
+  <div class="body">
+    <div class="flow">
+      <span class="n hl">مشخصات (<abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr>)</span><i>←</i><span class="n">برنامه فنی</span><i>←</i><span class="n">فهرست کارها</span><i>←</i><span class="n">پیاده‌سازی با AI</span>
+    </div>
+    <p class="lead" style="margin-top:28px">Spec = <mark>منبع حقیقت</mark>؛ کد از آن مشتق می‌شود</p>
+    <div class="cols c3" style="margin-top:20px">
+      <div class="card"><span class="tag en">Spec-first</span><p>مشخصات پیش از کد</p></div>
+      <div class="card"><span class="tag blue en">Spec-anchored</span><p>مشخصات پس از ساخت هم مرجع تغییرات است · <b>تری‌پیلون</b></p></div>
+      <div class="card"><span class="tag en">Spec-as-source</span><p>فقط <abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr> ویرایش می‌شود، کد تولید می‌شود</p></div>
+    </div>
+  </div>
+  <div class="refs">[27] Böckeler, B. (2025). Understanding Spec-Driven-Development. martinfowler.com</div>
+  <aside class="notes"><p>Böckeler سه سطح برای SDD تعریف می‌کند و تأکید دارد تعریف SDD هنوز در حال شکل‌گیری است. روال تری‌پیلون به Spec-anchored نزدیک است.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Same feature · two ways</span>
+  <h2>یک قابلیت، دو روش</h2>
+  <div class="vs2 body">
+    <div class="card">
+      <span class="tag">وایب کدینگ</span>
+      <pre class="code fa" style="font-size:20px;margin:6px 0 14px">یک فرم بساز که مدیر ساختمان
+برای یک واحد بدهی ثبت کند.</pre>
+      <p class="small" style="margin:0 0 6px"><b>AI باید این‌ها را حدس بزند:</b></p>
+      <ul class="qlist">
+        <li><b>؟</b>بدهی را مالک بپردازد یا مستأجر؟</li>
+        <li><b>؟</b>اگر مستأجر رفته باشد چه؟</li>
+        <li><b>؟</b>تاریخ آینده مجاز است؟</li>
+        <li><b>؟</b>اگر دوبار ثبت شد چه؟</li>
+        <li><b>؟</b>بعد از ثبت قابل ویرایش است؟</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--ink)">
+      <span class="tag blue en">Spec · CB-M08</span>
+      <p class="small" style="margin:6px 0 6px"><b>Spec از قبل جواب داده است:</b></p>
+      <ul class="qlist">
+        <li><b>✓</b>«مربوط به» را مدیر انتخاب می‌کند: مالک، مستأجر فعلی یا قبلی</li>
+        <li><b>✓</b>بدهی مستأجر قبلی به <mark>مالک</mark> می‌رسد</li>
+        <li><b>✓</b>تاریخ: گذشته یا امروز، نه آینده</li>
+        <li><b>✓</b>ردیف تکراری فقط با تأیید دوباره</li>
+        <li><b>✓</b>ویرایش مستقیم ندارد؛ فقط «اصلاح صورتحساب»</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>نکته کلیدی: AI حدس می‌زند و حدسش «به نظر درست» است. اگر حدسش با قاعده کسب‌وکار فرق کند، خطا ممکن است ماه‌ها دیده نشود. این همان خطر جدید است.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Step 1 · Problem &amp; findings</span>
+  <h2>قدم ۱: مسئله را بفهم</h2>
+  <div class="cols w body">
+    <div>
+      <p class="lead" style="font-size:28px">مدیر می‌خواهد برای <b>یک واحد</b> بدهی خاصی با <b>عنوان</b> و <b>تاریخ</b> ثبت کند.</p>
+      <p class="small">مثل «خسارت درِ پارکینگ»، «ریموت اضافه» یا «مانده شارژ قبل از اپ»</p>
+    </div>
+    <div class="card">
+      <span class="tag">آیا راهی از قبل هست؟</span>
+      <table class="t compact" style="font-size:18px">
+        <tr><td>شارژ فوق‌العاده</td><td>بین همه واحدها تقسیم می‌شود</td></tr>
+        <tr><td>قبض‌های ماه</td><td>به شارژ ماه اضافه می‌شود</td></tr>
+        <tr><td>اصلاح صورتحساب</td><td>بدهی تازه نمی‌سازد</td></tr>
+        <tr><td>ثبت هزینه</td><td>برای واحد بدهی نمی‌سازد</td></tr>
+      </table>
+      <p class="small" style="margin:8px 0 0"><b>نتیجه:</b> هیچ راهی نبود؛ پس قابلیت تازه لازم است.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>اولین بخش Spec واقعی: یافته‌ها. قبل از ساختن، بررسی کردیم آیا قابلیت‌های فعلی جواب می‌دهند. این همان «اعتبارسنجی» است.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Step 2 · Data &amp; fields</span>
+  <h2>قدم ۲: یک ردیف = یک بدهی</h2>
+  <div class="cols w body">
+    <table class="t compact">
+      <tr><th>فیلد</th><th>قاعده</th></tr>
+      <tr><td>واحد</td><td>اجباری</td></tr>
+      <tr><td>عنوان</td><td>اجباری؛ «این بدهی بابت چیست؟» حداکثر <span class="num">۱۲۰</span> نویسه</td></tr>
+      <tr><td>مبلغ</td><td>تومان، عدد صحیح بیشتر از صفر</td></tr>
+      <tr><td>تاریخ</td><td>گذشته یا امروز، <b>نه آینده</b></td></tr>
+      <tr><td>مربوط به</td><td>مالک، مستأجر فعلی یا مستأجر قبلی</td></tr>
+      <tr><td>سررسید</td><td>اختیاری؛ پیش‌فرض <span class="num">۱۰</span> روز بعد</td></tr>
+    </table>
+    <div class="card">
+      <span class="tag">بعد از ثبت</span>
+      <ul class="list"><li>یک صورتحساب ساخته می‌شود</li><li>ساکن اعلان می‌گیرد</li><li>مثل هر صورتحساب دیگری پرداخت و یادآوری می‌شود</li></ul>
+    </div>
+  </div>
+  <aside class="notes"><p>هر سطر این جدول یک تصمیم است و بعداً یک آزمون می‌شود. AI از روی این جدول هم فرم را می‌سازد و هم اعتبارسنجی را.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Step 3 · Business rules</span>
+  <h2>قدم ۳: چه کسی بدهکار است؟</h2>
+  <div class="body">
+    <table class="t">
+      <tr><th>مربوط به</th><th>چه کسی پرداخت می‌کند؟</th></tr>
+      <tr><td>مالک</td><td>مالک فعلی؛ اگر چند مالک باشد، به نسبت سهم هر کدام</td></tr>
+      <tr><td>مستأجر فعلی</td><td>مستأجر ساکن؛ اگر واحد مستأجر ندارد، این گزینه غیرفعال است</td></tr>
+      <tr><td>مستأجر قبلی</td><td><mark>مالک واحد</mark>؛ چون مستأجر قبلی دیگر در اپ نیست</td></tr>
+    </table>
+    <p class="small" style="margin-top:22px">جواب سؤال بخش ۳ همین‌جاست. این قاعده را <b>مدیر محصول</b> تصمیم گرفت، نه AI؛ و در Spec با شناسه تصمیم <bdi class="en">CB-D19</bdi> ثبت شد.</p>
+  </div>
+  <aside class="notes"><p>یادآوری اسلاید پیچیدگی ذاتی: «مستأجر رفته، بدهی با کیست؟» حالا جواب مکتوب داریم و هر کس، انسان یا AI، همین جواب را می‌خواند.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Step 4 · Rules become tests</span>
+  <h2>قدم ۴: هر قاعده = یک آزمون</h2>
+  <div class="cols c3 body">
+    <div class="card gwt"><span class="kw">GIVEN</span>واحد ۱۲ مستأجر ندارد<br><span class="kw">WHEN</span>مدیر «مستأجر فعلی» را انتخاب کند<br><span class="kw">THEN</span>پیام «این واحد الان مستأجر ندارد.»</div>
+    <div class="card gwt"><span class="kw">GIVEN</span>تاریخ بدهی فرداست<br><span class="kw">WHEN</span>مدیر ثبت را بزند<br><span class="kw">THEN</span>پیام «تاریخ نمی‌تواند آینده باشد.»</div>
+    <div class="card gwt"><span class="kw">GIVEN</span>همین واحد، عنوان، مبلغ و تاریخ قبلاً ثبت شده<br><span class="kw">WHEN</span>دوباره ثبت شود<br><span class="kw">THEN</span>هشدار تکرار؛ ثبت فقط با تأیید</div>
+  </div>
+  <p class="small">این قالب از <bdi class="en"><abbr class="tip" data-tip="توسعه رفتارمحور (Behavior-Driven Development): رفتار سیستم با جمله‌های ساده و قابل‌فهم برای همه نوشته می‌شود.">BDD</abbr></bdi> می‌آید. کد AI فقط وقتی پذیرفته است که این آزمون‌ها پاس شوند.</p>
+  <div class="refs">[25] North, D. (2006). Introducing BDD</div>
+  <aside class="notes"><p>این‌جا Verification و Validation به هم می‌رسند: Spec می‌گوید چه چیزی درست است، آزمون بررسی می‌کند کد همان کار را می‌کند.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Step 5 · Contract &amp; status</span>
+  <h2>قدم ۵: قرارداد فنی و وضعیت کار</h2>
+  <div class="cols body">
+<pre class="code" style="font-size:16px"><span class="c"># /api/v1/buildings/{id}/finance</span>
+<span class="k">GET </span> /unit-debts           <span class="c">list</span>
+<span class="k">POST</span> /unit-debts/preview   <span class="c">validate only</span>
+<span class="k">POST</span> /unit-debts           <span class="c">create (all-or-nothing)</span>
+
+<span class="s">422 title_required</span>
+<span class="s">422 date_in_future</span>
+<span class="s">422 no_current_tenant</span>
+<span class="s">409 unit_debt_duplicate</span></pre>
+    <div>
+      <table class="t compact" style="font-size:19px">
+        <tr><td>مستند محصول و تصمیم</td><td><span class="tag ok">انجام شد</span></td></tr>
+        <tr><td>مستند API</td><td><span class="tag ok">انجام شد</span></td></tr>
+        <tr><td>وایرفریم</td><td><span class="tag ok">انجام شد</span></td></tr>
+        <tr><td>بک‌اند</td><td><span class="tag bad">مانده</span></td></tr>
+        <tr><td>فرم و صفحه فهرست</td><td><span class="tag bad">مانده</span></td></tr>
+      </table>
+      <a class="btn" href="samples/sdd-spec/index.html" target="_blank" style="margin-top:22px">دیدن Spec کامل ↗</a>
+    </div>
+  </div>
+  <aside class="notes"><p>همه کارهای «مانده» در بخش ۶ تبدیل به کارت‌های بورد اسپرینت می‌شوند. Spec کامل را با دکمه باز کنید و نشان دهید که یک فایل مارک‌داون ساده است.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Comparison</span>
+  <h2>وایب کدینگ و <abbr class="tip" data-tip="توسعه مبتنی بر مشخصات (Spec-Driven Development): اول مشخصات مکتوب نوشته می‌شود و کد از روی آن ساخته می‌شود.">SDD</abbr></h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>معیار</th><th>وایب کدینگ</th><th><abbr class="tip" data-tip="توسعه مبتنی بر مشخصات (Spec-Driven Development): اول مشخصات مکتوب نوشته می‌شود و کد از روی آن ساخته می‌شود.">SDD</abbr></th></tr>
+      <tr><td>نقطه شروع</td><td>پرامپت</td><td>مشخصات مکتوب</td></tr>
+      <tr><td>حافظه پروژه</td><td>تاریخچه گفت‌وگو</td><td>فایل‌های <abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr> در مخزن</td></tr>
+      <tr><td>معیار درستی</td><td>«به نظر کار می‌کند»</td><td>معیار پذیرش + تطبیق با <abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr></td></tr>
+      <tr><td>تغییر</td><td>پرامپت جدید</td><td><abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr> ← برنامه ← کد</td></tr>
+      <tr><td>ردیابی تصمیم</td><td>ندارد</td><td>دارد</td></tr>
+      <tr><td>پوشش ریسک‌های کیگن</td><td>تقریباً فقط امکان‌پذیری</td><td>هر چهار ریسک</td></tr>
+    </table>
+    <p class="lead" style="margin-top:22px;text-align:center"><b>وایب کدینگ برای کشف</b> · <mark><abbr class="tip" data-tip="توسعه مبتنی بر مشخصات (Spec-Driven Development): اول مشخصات مکتوب نوشته می‌شود و کد از روی آن ساخته می‌شود.">SDD</abbr> برای ساخت</mark></p>
+  </div>
+  <aside class="notes"><p>منصفانه: SDD هزینه دارد. برای ایده‌ای که ارزشش ثابت نشده، نمونه اولیه سریع منطقی‌تر است.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">GitHub · open source · 2025</span>
+  <h2>Spec Kit چیست؟</h2>
+  <div class="cols w body">
+    <ul class="list">
+      <li>ابزار متن‌باز گیت‌هاب برای اجرای <abbr class="tip" data-tip="توسعه مبتنی بر مشخصات (Spec-Driven Development): اول مشخصات مکتوب نوشته می‌شود و کد از روی آن ساخته می‌شود.">SDD</abbr></li>
+      <li>روی دستیار AI نصب می‌شود: <bdi>Claude Code</bdi>، <bdi>Copilot</bdi>، <bdi>Cursor</bdi>، <bdi>Gemini CLI</bdi></li>
+      <li>AI را ملزم می‌کند: <b>اول مشخص کن، بعد برنامه بریز، بعد بساز</b></li>
+      <li>خروجی هر مرحله = یک فایل مارک‌داون در مخزن</li>
+    </ul>
+    <div class="card">
+      <p>Spec Kit خودش هوش مصنوعی نیست؛ <b>چارچوب فرایندی</b> روی ابزار AI است.</p>
+      <p>حافظه پروژه: <s class="muted">تاریخچه گفت‌وگو</s> ← <mark>فایل‌های مخزن</mark></p>
+    </div>
+  </div>
+  <div class="refs">[26] GitHub (2025). github.com/github/spec-kit · [27] Böckeler 2025</div>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Spec Kit commands · applied to the example</span>
+  <h2>مراحل Spec Kit روی همین مثال</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>دستور</th><th>چه می‌کند؟</th><th>در مثال «بدهی دستی واحد»</th></tr>
+      <tr><td class="en">/speckit.constitution</td><td>اصول ثابت پروژه</td><td>مبلغ‌ها عدد صحیح تومان؛ هر تغییر مالی فقط با «اصلاح صورتحساب»</td></tr>
+      <tr><td class="en">/speckit.specify</td><td>چه چیزی و چرا</td><td>مدیر برای یک واحد، بدهی با عنوان و تاریخ ثبت کند</td></tr>
+      <tr><td class="en">/speckit.clarify</td><td>پرسیدن ابهام‌ها</td><td>«مستأجر قبلی در اپ نیست؛ بدهی به چه کسی برسد؟» ← مالک</td></tr>
+      <tr><td class="en">/speckit.plan</td><td>برنامه فنی</td><td>مسیر <bdi class="en">/finance/unit-debts</bdi> و صورتحساب از نوع دستی</td></tr>
+      <tr><td class="en">/speckit.checklist</td><td>کنترل کیفیت نیازمندی</td><td>عنوان اجباری؟ تاریخ آینده؟ ردیف تکراری؟</td></tr>
+      <tr><td class="en">/speckit.tasks</td><td>شکستن به کارهای کوچک</td><td>همان کارت‌های بورد اسپرینت در بخش ۶</td></tr>
+      <tr><td class="en">/speckit.analyze</td><td>سازگاری مستندها</td><td>آیا هر قاعده یک کار و یک آزمون دارد؟</td></tr>
+      <tr><td class="en">/speckit.implement</td><td>پیاده‌سازی</td><td>ساخت بک‌اند، فرم و صفحه فهرست</td></tr>
+    </table>
+  </div>
+  <div class="refs">[26] github.github.io/spec-kit — command names may change between versions</div>
+  <aside class="notes"><p>ستون سوم نشان می‌دهد هر دستور در یک قابلیت واقعی چه خروجی‌ای دارد. فقط specify پیش از برنامه‌ریزی اجباری است.</p></aside>
+</section>
+
+<section class="slide" data-part="SDD با مثال">
+  <span class="kicker">Tripylon ↔ Spec Kit</span>
+  <h2>ابزار جایگزین تفکر نیست</h2>
+  <div class="cols w body">
+    <table class="t compact">
+      <tr><th>تری‌پیلون</th><th>Spec Kit</th></tr>
+      <tr><td>اصول محصول + منبع حقیقت</td><td class="en">constitution</td></tr>
+      <tr><td>هدف، محدوده و سناریوها</td><td class="en">specify</td></tr>
+      <tr><td>ابهام‌ها و تصمیم‌های باز</td><td class="en">clarify</td></tr>
+      <tr><td>مستندات فنی + <abbr class="tip" data-tip="ثبت تصمیم معماری (Architecture Decision Record): سند کوتاهی از یک تصمیم فنی مهم، دلیل آن و پیامدهایش.">ADR</abbr></td><td class="en">plan</td></tr>
+      <tr><td>معیار آماده تحویل</td><td class="en">checklist</td></tr>
+      <tr><td><abbr class="tip" data-tip="فایلی کنار کد که قواعد کار و مسیر مستندات مرجع را به عامل‌های هوش مصنوعی می‌گوید.">AGENTS.md</abbr></td><td>راهنمای اجرایی AI</td></tr>
+    </table>
+    <div class="card">
+      <p>اگر <abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr> نادرست باشد، Spec Kit فقط</p>
+      <p class="lead" style="margin:0"><mark>چیز نادرست را منظم‌تر و سریع‌تر</mark> می‌سازد.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>کیفیت Spec به دانش محصول و دامنه بستگی دارد؛ همان چیزی که در هفت لایه مستندات تری‌پیلون ساخته شد. این دوباره ما را به گزاره ارائه برمی‌گرداند.</p></aside>
+</section>
+
+<section class="slide dark" data-part="بخش 6">
+  <div class="body">
+    <div class="part-no">06</div>
+    <span class="kicker">Part six</span>
+    <h1>اجایل در عمل</h1>
+    <p class="lead" style="margin-top:20px">چرخه، اسکرام، کانبان و ابزارها</p>
+  </div>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Historical context</span>
+  <h2>مسیر رسیدن به اجایل</h2>
+  <div class="cols c4 body">
+    <div class="card"><div class="pixel sm" style="font-size:40px">1970</div><span class="tag" style="margin:14px 0 10px">پیش از اجایل</span><h3>مدل آبشاری</h3><p>مراحل پشت سر هم: نیازمندی ← طراحی ← کد ← آزمون. کاربر محصول را فقط در پایان می‌بیند.</p><p class="small muted en" style="text-align:right">Royce</p></div>
+    <div class="card"><div class="pixel sm" style="font-size:40px">1986</div><span class="tag" style="margin:14px 0 10px">الهام‌بخش</span><h3>رویکرد راگبی</h3><p>در شرکت‌هایی مثل هوندا و کانن، یک تیم کوچک همه مراحل را هم‌زمان و با هم جلو می‌برد. ریشه نام «اسکرام».</p><p class="small muted en" style="text-align:right">Takeuchi &amp; Nonaka</p></div>
+    <div class="card"><div class="pixel sm" style="font-size:40px">1988</div><span class="tag" style="margin:14px 0 10px">پیش از اجایل</span><h3>مدل حلزونی</h3><p>ساخت در چند دور؛ هر دور با پیدا کردن بزرگ‌ترین ریسک شروع می‌شود و یک نمونه می‌سازد.</p><p class="small muted en" style="text-align:right">Boehm</p></div>
+    <div class="card" style="border-color:var(--ink)"><div class="pixel sm" style="font-size:40px">2001</div><span class="tag blue" style="margin:14px 0 10px">تولد اجایل</span><h3>مانیفست اجایل</h3><p>۱۷ متخصص نرم‌افزار ارزش‌های مشترک روش‌های سبک را در یک بیانیه نوشتند.</p><p class="small muted en" style="text-align:right">Beck et al.</p></div>
+  </div>
+  <div class="refs">[12] Royce 1970 · [13] Takeuchi &amp; Nonaka 1986 · [18] Boehm 1988 · [11] Beck et al. 2001</div>
+  <aside class="notes"><p>آبشاری و حلزونی مدل‌های پیش از اجایل‌اند؛ اولی خطی، دومی تکراری. مقاله تاکوچی و نوناکا روش نرم‌افزاری نیست، بلکه پژوهشی درباره توسعه محصول در شرکت‌های ژاپنی است که الهام‌بخش اسکرام شد. مانیفست ۲۰۰۱ نقطه تولد نام «اجایل» است.</p><p>نکته جالب: مقاله رویس که منشأ آبشاری معرفی می‌شود، خودش بازخورد و تکرار را پیشنهاد کرده بود. تاکوچی و نوناکا با الهام از راگبی توسعه را «همپوشان و تیمی» دیدند. بوئم ریسک را محور تکرار کرد. اجایل حاصل همین مسیر است.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Manifesto for Agile Software Development · 2001</span>
+  <h2>اجایل چیست؟ چهار ارزش</h2>
+  <div class="body" style="justify-content:start">
+    <div class="acc-list">
+      <details class="acc" name="manifesto">
+        <summary><span class="acc-n">۱</span><span class="acc-main">افراد و تعاملات</span><span class="acc-vs">مهم‌تر از</span><span class="acc-sub">فرایندها و ابزارها</span><span class="acc-ic"></span></summary>
+        <div class="acc-body"><p>گفت‌وگوی مستقیم اعضای تیم مهم‌تر از پیروی خشک از فرم‌ها و ابزارهاست.</p><p class="acc-ex"><b>مثال:</b> به‌جای ثبت تیکت و چند روز انتظار، طراح و برنامه‌نویس ده دقیقه با هم حرف می‌زنند و مسئله حل می‌شود.</p></div>
+      </details>
+      <details class="acc" name="manifesto">
+        <summary><span class="acc-n">۲</span><span class="acc-main">نرم‌افزار کارا</span><span class="acc-vs">مهم‌تر از</span><span class="acc-sub">مستندات جامع</span><span class="acc-ic"></span></summary>
+        <div class="acc-body"><p>معیار پیشرفت چیزی است که واقعاً کار می‌کند، نه حجم سندها. مستند لازم است، اما به اندازه‌ای که به ساختن کمک کند.</p><p class="acc-ex"><b>مثال:</b> به‌جای یک سند ۲۰۰ صفحه‌ای پیش از شروع، هر دو هفته یک نسخه قابل‌استفاده به کاربر نشان داده می‌شود.</p></div>
+      </details>
+      <details class="acc" name="manifesto">
+        <summary><span class="acc-n">۳</span><span class="acc-main">همکاری با مشتری</span><span class="acc-vs">مهم‌تر از</span><span class="acc-sub">مذاکره قرارداد</span><span class="acc-ic"></span></summary>
+        <div class="acc-body"><p>مشتری در طول کار شریک تیم است، نه فقط طرف قراردادی که اول و آخر کار دیده می‌شود.</p><p class="acc-ex"><b>مثال:</b> صاحب کسب‌وکار در پایان هر اسپرینت نسخه جدید را می‌بیند و اولویت کار بعدی را تعیین می‌کند.</p></div>
+      </details>
+      <details class="acc" name="manifesto">
+        <summary><span class="acc-n">۴</span><span class="acc-main">پاسخ به تغییر</span><span class="acc-vs">مهم‌تر از</span><span class="acc-sub">پیروی از برنامه</span><span class="acc-ic"></span></summary>
+        <div class="acc-body"><p>برنامه داریم، اما اگر چیز تازه‌ای فهمیدیم مسیر را عوض می‌کنیم، نه این‌که برنامه را به هر قیمتی اجرا کنیم.</p><p class="acc-ex"><b>مثال:</b> اگر کاربران از قابلیتی استفاده نکردند، به‌جای تکمیل آن طبق برنامه، روی چیزی کار می‌کنیم که واقعاً لازم دارند.</p></div>
+      </details>
+    </div>
+    <p class="small" style="margin-top:22px">مانیفست نمی‌گوید مورد دوم بی‌ارزش است؛ می‌گوید <b>وقتی مجبور به انتخاب شدیم، مورد اول مهم‌تر است.</b></p>
+  </div>
+  <div class="refs">[11] Beck, K., et al. (2001). agilemanifesto.org</div>
+  <aside class="notes"><p>روی هر ردیف کلیک کنید تا توضیح و مثال باز شود. اجایل ذهنیت و مجموعه ارزش است، نه متد. سوءبرداشت رایج: «نرم‌افزار کارا بیش از مستندات» یعنی نداشتن مستند نیست؛ مستندی که به کار نیاید ارزش ندارد. در بخش تری‌پیلون می‌بینیم مستند زنده خودش ابزار اجایل‌بودن است.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">The agile cycle</span>
+  <h2>چرخه اجایل</h2>
+  <div class="cycle-wrap body">
+    <div class="cycle"><svg viewBox="0 0 560 560"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--ink)"/></marker></defs>
+<circle class="ring" cx="280" cy="280" r="215"/><path class="arc" d="M355.7,78.8 A215,215 0 0 1 416.4,113.8"/><path class="arc" d="M492.1,245.0 A215,215 0 0 1 492.1,315.0"/><path class="arc" d="M416.4,446.2 A215,215 0 0 1 355.7,481.2"/><path class="arc" d="M204.3,481.2 A215,215 0 0 1 143.6,446.2"/><path class="arc" d="M67.9,315.0 A215,215 0 0 1 67.9,245.0"/><path class="arc" d="M143.6,113.8 A215,215 0 0 1 204.3,78.8"/><circle class="hub" cx="280" cy="280" r="92"/><text class="hub-t" x="280" y="282">اسپرینت</text><text class="hub-s" x="280" y="312">۱ تا ۴ هفته</text><g class="node"><circle cx="280.0" cy="65.0" r="62"/><text x="280.0" y="55.0" class="k">PLAN</text><text x="280.0" y="79.0" style="font-size:19px">برنامه‌ریزی</text></g><g class="node"><circle cx="466.2" cy="172.5" r="62"/><text x="466.2" y="162.5" class="k">DESIGN</text><text x="466.2" y="186.5" style="font-size:19px">طراحی</text></g><g class="node"><circle cx="466.2" cy="387.5" r="62"/><text x="466.2" y="377.5" class="k">BUILD</text><text x="466.2" y="401.5" style="font-size:19px">ساخت</text></g><g class="node"><circle cx="280.0" cy="495.0" r="62"/><text x="280.0" y="485.0" class="k">TEST</text><text x="280.0" y="509.0" style="font-size:19px">آزمون</text></g><g class="node"><circle cx="93.8" cy="387.5" r="62"/><text x="93.8" y="377.5" class="k">REVIEW</text><text x="93.8" y="401.5" style="font-size:19px">بازبینی</text></g><g class="node"><circle cx="93.8" cy="172.5" r="74"/><text x="93.8" y="162.5" class="k">RELEASE</text><text x="93.8" y="186.5" style="font-size:17px">انتشار و بازخورد</text></g></svg></div>
+    <div>
+      <p class="lead" style="font-size:28px">به‌جای یک بار ساختن همه‌چیز، <b>چرخه‌های کوچک</b> تکرار می‌شوند و هر دور با <mark>بازخورد</mark> تمام می‌شود.</p>
+      <div class="card" style="margin-top:18px">
+        <span class="tag">مثال: بدهی دستی واحد</span>
+        <p style="font-size:20px;margin:0">دور ۱: فرم ثبت یک بدهی ← نمایش به دو مدیر ساختمان<br>دور ۲: ورود گروهی از اکسل، چون مدیرها خواستند<br>دور ۳: هشدار تکرار و پیوست عکس</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>این تصویر رایج «چرخه اجایل» است؛ نام مراحل در منابع مختلف کمی فرق دارد اما ایده یکی است: بساز، نشان بده، یاد بگیر، دوباره. دورهای مثال، نمونه‌ای از روش کارند.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Methods</span>
+  <h2>متدهای اجایل</h2>
+  <div class="cols c4 body">
+    <div class="card has-more"><button class="more" data-modal="m-scrum" aria-label="توضیح کامل">+</button><span class="tag en">Scrum</span><h3>اسکرام</h3><p>کار در اسپرینت‌های ۱ تا ۴ هفته‌ای؛ نقش‌های مالک محصول و اسکرام‌مستر؛ جلسه‌های برنامه‌ریزی، روزانه، بازبینی و بازنگری</p></div>
+    <div class="card has-more"><button class="more" data-modal="m-kanban" aria-label="توضیح کامل">+</button><span class="tag en">Kanban</span><h3>کانبان</h3><p>بورد بصری، محدودیت کار در جریان (<abbr class="tip" data-tip="کار در جریان (Work In Progress): تعداد کارهایی که هم‌زمان در دست انجام‌اند. کانبان این تعداد را محدود می‌کند تا کارها نیمه‌کاره نمانند.">WIP</abbr>)، زمان چرخه</p></div>
+    <div class="card has-more"><button class="more" data-modal="m-xp" aria-label="توضیح کامل">+</button><span class="tag en"><abbr class="tip" data-tip="برنامه‌نویسی اکستریم (Extreme Programming): متدی از اجایل با تمرکز بر کیفیت فنی کد.">XP</abbr></span><h3>اکستریم</h3><p>توسعه آزمون‌محور (<bdi><abbr class="tip" data-tip="توسعه آزمون‌محور (Test-Driven Development): اول آزمون نوشته می‌شود، بعد کدی که آن آزمون را پاس کند.">TDD</abbr></bdi>)، برنامه‌نویسی دونفره، یکپارچه‌سازی پیوسته، بازآرایی کد</p></div>
+    <div class="card has-more"><button class="more" data-modal="m-lean" aria-label="توضیح کامل">+</button><span class="tag en">Lean</span><h3>لین</h3><p>حذف اتلاف، ساختن فقط چیز ارزشمند، یادگیری سریع</p></div>
+  </div>
+  <p class="small">نقطه مشترک: <b>چرخه کوتاه + بازخورد + بهبود</b></p>
+  <div class="refs">[14] Schwaber &amp; Sutherland 2020 · [15] Anderson 2010 · [16] Beck &amp; Andres 2004 · [17] Poppendieck 2003 · [10] Ries 2011</div>
+  <div class="modal" id="m-scrum" role="dialog" aria-label="اسکرام">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="بستن">×</button>
+      <span class="tag en">Scrum</span>
+      <h2 style="margin:14px 0 6px">اسکرام</h2>
+      <p class="small muted" style="margin-bottom:22px">جف ساترلند و کن شوابر · ۱۹۹۵ · نام از اصطلاح راگبی، با الهام از مقاله تاکوچی و نوناکا</p>
+      <div class="cols" style="gap:48px">
+        <div>
+          <h3>ایده اصلی</h3>
+          <p>کار در بازه‌های زمانی ثابت و کوتاه به نام <b>اسپرینت</b> انجام می‌شود. در پایان هر اسپرینت یک نسخه قابل‌استفاده آماده است و تیم بر اساس بازخورد، مسیر را تنظیم می‌کند.</p>
+          <h3 style="margin-top:18px">چطور کار می‌کند؟</h3>
+          <ul class="list"><li><b>سه نقش:</b> مالک محصول (اولویت کارها را تعیین می‌کند)، اسکرام‌مستر (موانع را برطرف و فرایند را تسهیل می‌کند)، توسعه‌دهندگان (می‌سازند)</li><li><b>بک‌لاگ:</b> فهرست اولویت‌بندی‌شده همه کارهای محصول</li><li><b>جلسه‌ها:</b> برنامه‌ریزی اسپرینت، جلسه روزانه ۱۵ دقیقه‌ای، بازبینی (نمایش نتیجه)، بازنگری (بهبود روش کار تیم)</li></ul>
+        </div>
+        <div>
+          <div class="card" style="padding:22px 26px"><h3>مناسب برای</h3><p>تیم‌های محصولی که نیازها در طول کار تغییر می‌کند و هر چند هفته باید نتیجه قابل‌نمایشی داشته باشند.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px"><h3>مثال</h3><p>تیم دو هفته روی «ثبت درخواست تعمیر» کار می‌کند، آخر اسپرینت آن را به مدیر ساختمان نشان می‌دهد و بازخوردش اولویت اسپرینت بعد را تعیین می‌کند.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px;border-color:var(--blue)"><h3>در عصر AI</h3><p>AI ساختن داخل اسپرینت را سریع‌تر می‌کند، اما جلسه بازبینی همچنان جایی است که می‌فهمیم چیز درست را ساخته‌ایم یا نه.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="m-kanban" role="dialog" aria-label="کانبان">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="بستن">×</button>
+      <span class="tag en">Kanban</span>
+      <h2 style="margin:14px 0 6px">کانبان</h2>
+      <p class="small muted" style="margin-bottom:22px">ریشه در سیستم تولید تویوتا · دیوید اندرسون آن را برای نرم‌افزار صورت‌بندی کرد (۲۰۱۰)</p>
+      <div class="cols" style="gap:48px">
+        <div>
+          <h3>ایده اصلی</h3>
+          <p>به‌جای اسپرینت، کار به‌صورت <b>جریان پیوسته</b> جلو می‌رود. هدف این است که کارها روان از «شروع» به «پایان» برسند و هیچ‌جا گره نخورند.</p>
+          <h3 style="margin-top:18px">چطور کار می‌کند؟</h3>
+          <ul class="list"><li><b>بورد بصری:</b> ستون‌هایی مثل «در صف»، «در حال انجام»، «بازبینی»، «انجام‌شده»؛ هر کار یک کارت است</li><li><b>محدودیت کار در جریان:</b> مثلاً حداکثر ۳ کارت در ستون «در حال انجام». تا یکی تمام نشود، کار تازه شروع نمی‌شود</li><li><b>کشش به‌جای تحمیل:</b> هر کس کارش تمام شد، کار بعدی را از صف برمی‌دارد</li><li><b>اندازه‌گیری:</b> زمان چرخه، یعنی هر کار از شروع تا پایان چقدر طول می‌کشد</li></ul>
+        </div>
+        <div>
+          <div class="card" style="padding:22px 26px"><h3>مناسب برای</h3><p>پشتیبانی، عملیات و تیم‌هایی که کار ورودی‌شان پیش‌بینی‌پذیر نیست و نمی‌توانند دو هفته از قبل برنامه بریزند.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px"><h3>مثال</h3><p>تیم پشتیبانی تری‌پیلون درخواست‌های مدیران ساختمان را روی بورد می‌برد. چون ستون «در حال انجام» سقف دارد، کارها نیمه‌کاره رها نمی‌شوند.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px;border-color:var(--blue)"><h3>در عصر AI</h3><p>وقتی AI کد را سریع تولید می‌کند، گلوگاه به «بازبینی» منتقل می‌شود. محدودیت کار در جریان جلوی انباشته شدن کد بازبینی‌نشده را می‌گیرد.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="m-xp" role="dialog" aria-label="برنامه‌نویسی اکستریم">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="بستن">×</button>
+      <span class="tag en">Extreme Programming</span>
+      <h2 style="margin:14px 0 6px">برنامه‌نویسی اکستریم</h2>
+      <p class="small muted" style="margin-bottom:22px">کنت بک · اواخر دهه ۱۹۹۰ · کتاب «Extreme Programming Explained»</p>
+      <div class="cols" style="gap:48px">
+        <div>
+          <h3>ایده اصلی</h3>
+          <p>تمرین‌های خوب مهندسی را <b>به حد اکستریم</b> ببر: اگر بازبینی کد خوب است، همیشه دونفره کد بزن. اگر آزمون خوب است، اول آزمون بنویس. تمرکز این متد بر <b>کیفیت فنی</b> است.</p>
+          <h3 style="margin-top:18px">چطور کار می‌کند؟</h3>
+          <ul class="list"><li><b>توسعه آزمون‌محور:</b> اول آزمون، بعد کدی که آن را پاس کند</li><li><b>برنامه‌نویسی دونفره:</b> دو نفر پشت یک سیستم؛ یکی می‌نویسد، دیگری هم‌زمان بازبینی می‌کند</li><li><b>یکپارچه‌سازی پیوسته:</b> کد چند بار در روز ادغام و خودکار آزمون می‌شود</li><li><b>بازآرایی کد:</b> بهبود مداوم ساختار کد بدون تغییر رفتار آن</li><li><b>انتشار کوچک و مکرر</b>، طراحی ساده و سرعت پایدار</li></ul>
+        </div>
+        <div>
+          <div class="card" style="padding:22px 26px"><h3>مناسب برای</h3><p>تیم‌هایی که کیفیت و قابلیت اطمینان کد برایشان حیاتی است، مثل سیستم‌های مالی و پرداخت.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px"><h3>مثال</h3><p>پیش از نوشتن «محاسبه بدهی واحد»، آزمونی نوشته می‌شود: با شارژ ۲ میلیون و پرداخت ۱٫۵ میلیون، بدهی باید ۵۰۰ هزار باشد. کد فقط وقتی پذیرفته است که این آزمون پاس شود.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px;border-color:var(--blue)"><h3>در عصر AI</h3><p>این متد امروز مهم‌تر از همیشه است: آزمون خودکار بهترین ابزار برای وارسی کد تولیدشده با AI است، و «برنامه‌نویسی دونفره» حالا می‌تواند انسان و AI باشد.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="m-lean" role="dialog" aria-label="لین (ناب)">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="بستن">×</button>
+      <span class="tag en">Lean Software Development</span>
+      <h2 style="margin:14px 0 6px">لین (ناب)</h2>
+      <p class="small muted" style="margin-bottom:22px">ریشه در تولید ناب تویوتا · مری و تام پاپندیک آن را به نرم‌افزار آوردند (۲۰۰۳)</p>
+      <div class="cols" style="gap:48px">
+        <div>
+          <h3>ایده اصلی</h3>
+          <p>هر چیزی که برای مشتری <b>ارزش</b> نمی‌سازد، <b>اتلاف</b> است و باید حذف شود. لین بیشتر یک طرز فکر است تا مجموعه‌ای از جلسه و نقش.</p>
+          <h3 style="margin-top:18px">چطور کار می‌کند؟</h3>
+          <ul class="list"><li><b>اتلاف‌های رایج در نرم‌افزار:</b> قابلیت‌هایی که کسی استفاده نمی‌کند، کار نیمه‌کاره، انتظار، جابه‌جایی مداوم بین کارها، باگ</li><li><b>تصمیم در آخرین لحظه مسئولانه:</b> تصمیم‌های برگشت‌ناپذیر را تا وقتی اطلاعات کافی نداری عقب بینداز</li><li><b>یادگیری سریع:</b> نسخه کوچک بساز، نتیجه را بسنج، یاد بگیر</li><li><b>نگاه به کل:</b> بهینه کردن کل جریان، نه فقط یک بخش</li></ul>
+        </div>
+        <div>
+          <div class="card" style="padding:22px 26px"><h3>مناسب برای</h3><p>تیم‌هایی که منابع محدود دارند و باید فقط روی چیزهای ارزشمند وقت بگذارند؛ از جمله استارتاپ‌ها (رویکرد «استارتاپ ناب» اریک ریس).</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px"><h3>مثال</h3><p>به‌جای ساختن کامل ماژول املاک، اول یک فرم ساده «ثبت درخواست فروش» ساخته می‌شود تا معلوم شود مالکان اصلاً از آن استفاده می‌کنند یا نه.</p></div>
+          <div class="card" style="padding:22px 26px;margin-top:18px;border-color:var(--blue)"><h3>در عصر AI</h3><p>بزرگ‌ترین اتلاف در عصر AI همان گزاره این ارائه است: ساختن سریع چیزی که کسی نمی‌خواهد. وقتی ساختن ارزان شده، تشخیص ارزش مهم‌تر از همیشه است.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>روی + هر کارت بزنید تا توضیح کامل باز شود؛ Esc یا کلیک بیرون کادر آن را می‌بندد.</p><p>این متدها رقیب نیستند و ترکیب می‌شوند؛ مثلاً اسکرام با تمرین‌های XP. چرخه «ساخت، سنجش، یادگیری» استارتاپ ناب همین منطق را به سطح کسب‌وکار می‌برد.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Scrum · in plain words</span>
+  <h2>اسکرام به زبان ساده</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>در اسکرام</th><th>در یک پروژه گروهی درسی</th></tr>
+      <tr><td>بک‌لاگ <span class="en muted">Backlog</span></td><td>فهرست همه کارهای پروژه، مهم‌ترین بالا</td></tr>
+      <tr><td>مالک محصول <span class="en muted">Product Owner</span></td><td>کسی که با استاد هماهنگ است و می‌گوید اول چه کاری مهم‌تر است</td></tr>
+      <tr><td>اسپرینت <span class="en muted">Sprint</span></td><td>هر دو هفته، یک بخش <b>کاملاً تمام‌شده</b></td></tr>
+      <tr><td>جلسه روزانه <span class="en muted">Daily</span></td><td><span class="num">۱۵</span> دقیقه: دیروز چه کردم؟ امروز چه می‌کنم؟ کجا گیر کرده‌ام؟</td></tr>
+      <tr><td>بازبینی <span class="en muted">Review</span></td><td>نشان دادن بخش آماده به استاد و گرفتن نظر</td></tr>
+      <tr><td>بازنگری <span class="en muted">Retro</span></td><td>«دفعه بعد چه کاری را بهتر انجام دهیم؟»</td></tr>
+    </table>
+  </div>
+  <div class="refs">[14] Schwaber &amp; Sutherland (2020). The Scrum Guide</div>
+  <aside class="notes"><p>تمثیل پروژه گروهی برای دانشجوها آشناست. نکته: «تمام‌شده» یعنی قابل نمایش، نه «تقریباً تمام».</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Scrum board · Jira-style mockup</span>
+  <h2 style="margin-bottom:22px">بورد اسپرینت در جیرا</h2>
+  <div class="jira">
+    <div class="jh"><b>TRP Sprint 12</b><span class="goal">هدف اسپرینت: مدیر بتواند برای یک واحد بدهی دستی ثبت کند</span><span class="meta2">8 days left · 21 pts</span></div>
+    <div class="jcols">
+      <div class="jcol"><h5>To Do · 3</h5><div class="jcard"><p>فرم «ثبت بدهی دستی» در فرانت</p><div class="f"><i class="ty story"></i>TRP-207<span class="pts">5</span><span class="av b">SR</span></div></div><div class="jcard"><p>صفحه فهرست بدهی‌های دستی</p><div class="f"><i class="ty story"></i>TRP-208<span class="pts">3</span><span class="av c">NK</span></div></div><div class="jcard"><p>آزمون‌های پذیرش از روی Spec</p><div class="f"><i class="ty task"></i>TRP-210<span class="pts">2</span><span class="av d">AM</span></div></div></div>
+      <div class="jcol"><h5>In Progress · 1</h5><div class="jcard"><p>بک‌اند ثبت و پیش‌نمایش بدهی</p><div class="f"><i class="ty story"></i>TRP-206<span class="pts">8</span><span class="av a">MM</span></div></div></div>
+      <div class="jcol"><h5>In Review · 1</h5><div class="jcard"><p>مستأجر فعلی برای واحد خالی فعال است</p><div class="f"><i class="ty bug"></i>TRP-211<span class="pts">1</span><span class="av b">SR</span></div></div></div>
+      <div class="jcol"><h5>Done · 3</h5><div class="jcard"><p>نوشتن تصمیم CB-D19 در مستند محصول</p><div class="f"><i class="ty task"></i>TRP-201<span class="pts">1</span><span class="av a">MM</span></div></div><div class="jcard"><p>بازنویسی مستند API</p><div class="f"><i class="ty task"></i>TRP-202<span class="pts">1</span><span class="av a">MM</span></div></div><div class="jcard"><p>به‌روزرسانی وایرفریم</p><div class="f"><i class="ty task"></i>TRP-203<span class="pts">0</span><span class="av c">NK</span></div></div></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:16px">کارت‌ها از «کارهای مانده» Spec آمده‌اند. ستون‌ها از راست به چپ نیستند چون جیرا انگلیسی است؛ کارت‌ها از <bdi class="en">To Do</bdi> به <bdi class="en">Done</bdi> می‌روند.</p>
+  <aside class="notes"><p>یک بورد شبیه‌سازی‌شده با الگوی جیرا. هر کارت: نوع (سبز داستان کاربر، آبی کار، قرمز باگ)، کلید، امتیاز تخمین و مسئول. هدف اسپرینت بالای بورد است؛ همه کارها باید به آن کمک کنند.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Kanban · in plain words</span>
+  <h2>کانبان به زبان ساده</h2>
+  <div class="cols w body">
+    <div>
+      <p class="lead" style="font-size:28px">مثل پیشخوان یک کافه: سفارش‌ها روی کاغذ از «ثبت» به «آماده» می‌روند و باریستا <mark>حداکثر سه سفارش</mark> را هم‌زمان درست می‌کند.</p>
+      <ol class="steps" style="margin-top:10px">
+        <li><b>ببین:</b> همه کارها روی بورد</li>
+        <li><b>محدود کن:</b> سقف کار هم‌زمان (<bdi class="en"><abbr class="tip" data-tip="کار در جریان (Work In Progress): تعداد کارهایی که هم‌زمان در دست انجام‌اند.">WIP</abbr></bdi>)</li>
+        <li><b>بکش:</b> کار تازه فقط وقتی جا باز شد</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">بدون اسپرینت</span>
+      <p>کار پیوسته جریان دارد. برای کارهایی که <b>غیرقابل پیش‌بینی</b> می‌رسند مناسب است؛ مثل پشتیبانی.</p>
+      <p class="small muted" style="margin:0">معیار اصلی: هر کار از شروع تا پایان چقدر طول می‌کشد؟</p>
+    </div>
+  </div>
+  <div class="refs">[15] Anderson, D. J. (2010). Kanban</div>
+  <aside class="notes"><p>اگر باریستا ده سفارش را هم‌زمان شروع کند، همه دیر می‌شوند. سقف کار در جریان همین را جلوگیری می‌کند.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Kanban board · Trello-style mockup</span>
+  <h2 style="margin-bottom:22px">بورد کانبان در ترلو</h2>
+  <div class="trello">
+    <div class="th">تری‌پیلون · پشتیبانی مدیران ساختمان<span>سقف «در حال انجام»: ۳</span></div>
+    <div class="tcols">
+      <div class="tlist"><h5>درخواست‌ها<em>4</em></h5><div class="tcard "><div class="lb"><i class="r"></i></div><p>باگ: اعلان شارژ دوبار ارسال شد</p></div><div class="tcard "><div class="lb"><i class="b"></i></div><p>چطور مستأجر را عوض کنم؟</p></div><div class="tcard "><div class="lb"><i class="y"></i></div><p>خروجی PDF صورتحساب</p></div><div class="tcard "><div class="lb"><i class="p"></i></div><p>ساختمان تازه: ورود ۴۰ واحد</p></div></div>
+      <div class="tlist"><h5>آماده شروع<em>2</em></h5><div class="tcard "><div class="lb"><i class="g"></i></div><p>ورود بدهی‌های قبلی از اکسل</p><div class=f>☑ 0/3</div></div><div class="tcard "><div class="lb"><i class="b"></i></div><p>آموزش ثبت هزینه به مدیر</p></div></div>
+      <div class="tlist over"><h5>در حال انجام<em>3/3</em></h5><div class="tcard "><div class="lb"><i class="r"></i></div><p>باگ: مانده واحد ۷ اشتباه است</p><div class=f>☑ 2/4 · 👤 MM</div></div><div class="tcard "><div class="lb"><i class="g"></i></div><p>ثبت بدهی گذشته برای ۱۲ واحد</p><div class=f>📅 Dec 14</div></div><div class="tcard blocked"><div class="lb"><i class="y"></i></div><p>پرسش مالیاتی یک مدیر</p><div class=f>⛔ منتظر حسابدار</div></div></div>
+      <div class="tlist"><h5>بازبینی<em>1/2</em></h5><div class="tcard "><div class="lb"><i class="b"></i></div><p>راهنمای «بدهی دستی» برای مدیران</p><div class=f>💬 3</div></div></div>
+      <div class="tlist"><h5>انجام شد<em>5</em></h5><div class="tcard "><div class="lb"><i class="g"></i></div><p>تغییر نقش لابی‌من</p></div><div class="tcard "><div class="lb"><i class="r"></i></div><p>باگ: تاریخ شمسی در اعلان</p></div><div class="tcard "><div class="lb"><i class="b"></i></div><p>افزودن مالک دوم</p></div></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:16px">ستون «در حال انجام» پر است (۳ از ۳). تیم اول کارت <b>قرمز مسدود</b> را باز می‌کند، بعد کار تازه برمی‌دارد.</p>
+  <aside class="notes"><p>بورد شبیه‌سازی‌شده با الگوی ترلو. برچسب‌های رنگی نوع کار را نشان می‌دهند (قرمز باگ، سبز داده، آبی آموزش). کارت با کادر قرمز مسدود است.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Scrum vs Kanban</span>
+  <h2>کدام را انتخاب کنیم؟</h2>
+  <div class="body">
+    <table class="t compact">
+      <tr><th>معیار</th><th>اسکرام</th><th>کانبان</th></tr>
+      <tr><td>ریتم کار</td><td>اسپرینت با طول ثابت</td><td>جریان پیوسته</td></tr>
+      <tr><td>نقش‌ها</td><td>مالک محصول، اسکرام‌مستر، تیم</td><td>نقش ثابتی ندارد</td></tr>
+      <tr><td>تغییر اولویت</td><td>معمولاً در اسپرینت بعد</td><td>هر لحظه</td></tr>
+      <tr><td>معیار پیشرفت</td><td>کارهای تمام‌شده در هر اسپرینت</td><td>زمان رسیدن هر کار به پایان</td></tr>
+      <tr><td>در تری‌پیلون</td><td>ساخت قابلیت «بدهی دستی»</td><td>پشتیبانی مدیران ساختمان</td></tr>
+      <tr><td>ابزار رایج</td><td class="en">Jira · Linear</td><td class="en">Trello · Jira</td></tr>
+    </table>
+    <p class="small" style="margin-top:20px">بسیاری از تیم‌ها ترکیب می‌کنند: <b>اسپرینت</b> برای ساخت و <b>کانبان</b> برای پشتیبانی.</p>
+  </div>
+  <aside class="notes"><p>هیچ‌کدام بهتر نیست؛ به نوع کار بستگی دارد. کار برنامه‌ریزی‌پذیر: اسکرام. کار ورودی غیرقابل پیش‌بینی: کانبان.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Task management tools</span>
+  <h2>ابزارهای مدیریت کار در اجایل</h2>
+  <div class="tools body">
+    <div class="tool"><div class="nm"><span class="lg" style="background:#0c66e4">J</span><b>Jira</b></div><p>اسکرام و کانبان کامل: اسپرینت، بک‌لاگ، تخمین و گزارش پیشرفت</p><span class="fit">مناسب: تیم‌های نرم‌افزاری متوسط و بزرگ</span></div>
+    <div class="tool"><div class="nm"><span class="lg" style="background:#0079bf">T</span><b>Trello</b></div><p>بورد کارتی ساده با کشیدن و رها کردن؛ یادگیری در چند دقیقه</p><span class="fit">مناسب: شروع کار، تیم کوچک، پروژه درسی</span></div>
+    <div class="tool"><div class="nm"><span class="lg" style="background:#5e6ad2">L</span><b>Linear</b></div><p>سریع و مینیمال، با چرخه‌های کاری و اتصال به گیت‌هاب</p><span class="fit">مناسب: استارتاپ‌های نرم‌افزاری</span></div>
+    <div class="tool"><div class="nm"><span class="lg" style="background:#24292f">G</span><b>GitHub Projects</b></div><p>بورد کنار کد؛ هر کارت به Issue و Pull Request وصل است</p><span class="fit">مناسب: پروژه‌های متن‌باز و تیم‌های فنی</span></div>
+    <div class="tool"><div class="nm"><span class="lg" style="background:#f06a6a">A</span><b>Asana · ClickUp</b></div><p>مدیریت پروژه عمومی با نمای لیست، بورد و تقویم</p><span class="fit">مناسب: تیم‌های ترکیبی فنی و غیرفنی</span></div>
+    <div class="tool"><div class="nm"><span class="lg" style="background:#111">N</span><b>Notion</b></div><p>بورد در کنار مستندات و یادداشت‌ها</p><span class="fit">مناسب: تیمی که Spec و کار را یک‌جا می‌خواهد</span></div>
+  </div>
+  <p class="small">ابزار، اجایل نمی‌سازد. <b>چرخه کوتاه و بازخورد</b> اجایل می‌سازد؛ ابزار فقط آن را دیدنی می‌کند.</p>
+  <aside class="notes"><p>برای پروژه‌های درسی ترلو یا گیت‌هاب پراجکتس کافی است. جیرا برای تیم‌های بزرگ‌تر. لوگوها نمادین‌اند.</p></aside>
+</section>
+
+<section class="slide" data-part="اجایل در عمل">
+  <span class="kicker">Agile ≠ fast</span>
+  <h2>اجایل یعنی <mark>زود فهمیدن</mark>، نه زود تمام کردن</h2>
+  <div class="cols body">
+    <ul class="list">
+      <li>اصل هشتم مانیفست: <b>سرعت پایدار</b>؛ آهنگی که «به‌طور نامحدود» قابل حفظ باشد</li>
+      <li>چابکی = تغییر مسیر با هزینه کم، چون گام‌ها کوچک و قابل‌بررسی‌اند</li>
+      <li>در عصر AI: <b>کوتاه‌کردن فاصله بین ساختن و فهمیدن</b></li>
+    </ul>
+    <div class="card">
+      <h3>تمثیل</h3>
+      <p><b>دونده سرعت</b> در برابر <b>جهت‌یاب در جنگل</b>. دومی شاید کندتر بدود، اما زودتر می‌رسد.</p>
+    </div>
+  </div>
+  <div class="refs">[11] Agile Manifesto, principle 8 · [14] Scrum Guide</div>
+  <aside class="notes"><p>در فارسی «چابک» گاهی «سریع» فهمیده می‌شود. مانیفست صراحتاً از سرعت پایدار حرف می‌زند. اسکرام برای «بازرسی و تطبیق» است، نه فشرده‌کردن کار. اگر AI سرعت را بالا ببرد و چرخه بازخورد کوتاه نشود، فقط حجم کار تأییدنشده بیشتر می‌شود.</p></aside>
+</section>
+
+<section class="slide dark" data-part="بخش 7">
+  <div class="body">
+    <div class="part-no">07</div>
+    <span class="kicker">Part seven</span>
+    <h1>مستندسازی و ابزارها</h1>
+    <p class="lead" style="margin-top:20px">مارک‌داون، Obsidian و MkDocs</p>
+  </div>
+</section>
+
+<section class="slide" data-part="مستندسازی و ابزارها">
+  <span class="kicker">Gruber 2004 · CommonMark</span>
+  <h2>مارک‌داون چیست؟</h2>
+  <div class="cols body">
+<pre class="code"><span class="k">---</span>
+<span class="c">title: رزرو امکانات</span>
+<span class="c">owner: Product</span>
+<span class="k">---</span>
+<span class="k">#</span> عنوان اصلی
+<span class="k">##</span> زیرعنوان
+<span class="k">**</span>پررنگ<span class="k">**</span> و <span class="k">*</span>مورب<span class="k">*</span>
+<span class="k">-</span> آیتم فهرست
+<span class="k">- [ ]</span> کار انجام‌نشده
+<span class="s">[پیوند](https://mansvr.ir)</span>
+<span class="k">| ستون | ستون |</span></pre>
+    <div>
+      <p class="lead">زبان نشانه‌گذاری سبک؛ <b>حتی بدون رندر هم خوانا</b></p>
+      <ul class="list">
+        <li><b><abbr class="tip" data-tip="چند خط اطلاعات (عنوان، مالک، برچسب) در ابتدای فایل مارک‌داون.">Front Matter</abbr>:</b> عنوان، توضیح، برچسب، مالک</li>
+        <li><b><abbr class="tip" data-tip="ابزاری برای رسم دیاگرام با نوشتن متن ساده.">Mermaid</abbr>:</b> دیاگرام به‌صورت متن</li>
+        <li><b><abbr class="tip" data-tip="کادر نکته یا هشدار در مستندات.">Admonition</abbr>:</b> کادر هشدار و نکته</li>
+      </ul>
+    </div>
+  </div>
+  <div class="refs">[34] Gruber 2004 · [35] MacFarlane et al., CommonMark Spec</div>
+  <aside class="notes"><p>به‌دلیل تفاوت پیاده‌سازی‌ها، CommonMark برای یکسان‌سازی نوشته شد. در تری‌پیلون حتی دیاگرام‌ها متن‌اند (Mermaid)، پس AI می‌تواند آن‌ها را بخواند.</p></aside>
+</section>
+
+<section class="slide" data-part="مستندسازی و ابزارها">
+  <span class="kicker">Tools</span>
+  <h2>یک پوشه، <mark>دو نما</mark></h2>
+  <div class="cols body">
+    <div class="card">
+      <span class="tag en"><abbr class="tip" data-tip="برنامه یادداشت‌برداری و مدیریت دانش روی فایل‌های مارک‌داون.">Obsidian</abbr></span>
+      <h3>نوشتن</h3>
+      <p>مدیریت دانش، پیوند بین یادداشت‌ها، نمای گراف. نوشتن و مرور روزانه مستندات</p>
+    </div>
+    <div class="card">
+      <span class="tag en"><abbr class="tip" data-tip="ابزاری که پوشه‌ای از فایل‌های مارک‌داون را به وب‌سایت مستندات تبدیل می‌کند.">MkDocs</abbr> + Material</span>
+      <h3>انتشار</h3>
+      <p>پوشه مارک‌داون ← وب‌سایت مستندات با جستجو، منو و راست‌چین. سایت مستندات تری‌پیلون</p>
+    </div>
+  </div>
+  <div class="flow" style="justify-content:center">
+    <span class="n">نویسنده</span><span class="n">خواننده</span><span class="n">AI</span><i>←</i><span class="n hl">یک منبع واحد در Git</span>
+  </div>
+  <p class="small center muted" style="text-align:center;margin-top:12px">جایگزین‌ها: <bdi>VS Code</bdi>، <bdi>Typora</bdi>، <bdi>GitHub</bdi>، <bdi>GitLab</bdi></p>
+  <aside class="notes"><p>اگر ممکن است، Obsidian و سایت MkDocs تری‌پیلون را کنار هم نشان دهید.</p></aside>
+</section>
+
+<section class="slide" data-part="مستندسازی و ابزارها">
+  <span class="kicker">From docs to code</span>
+  <h2>چرخه تغییر و <mark>منبع حقیقت واحد</mark></h2>
+  <div class="body">
+    <div class="flow">
+      <span class="n">نیاز</span><i>←</i><span class="n">مستند محصول</span><i>←</i><span class="n">نیاز به <abbr class="tip" data-tip="ثبت تصمیم معماری (Architecture Decision Record): سند کوتاهی از یک تصمیم فنی مهم، دلیل آن و پیامدهایش.">ADR</abbr>؟</span><i>←</i><span class="n"><abbr class="tip" data-tip="قرارداد API: توافق دقیق درباره شکل داده‌هایی که بین دو سیستم رد و بدل می‌شود.">Contract</abbr> و داده</span><i>←</i><span class="n">پیاده‌سازی و آزمون</span><i>←</i><span class="n">به‌روزرسانی مستند</span><i>←</i><span class="n"><abbr class="tip" data-tip="بررسی خودکار متن یا کد برای پیدا کردن خطا و ناهماهنگی با قواعد.">Lint</abbr> و Build</span><i>←</i><span class="n hl">بازبینی</span>
+    </div>
+    <div class="cols c3" style="margin-top:36px">
+      <div class="card"><span class="tag en"><abbr class="tip" data-tip="ثبت تصمیم معماری (Architecture Decision Record): سند کوتاهی از یک تصمیم فنی مهم، دلیل آن و پیامدهایش.">ADR</abbr></span><p>هر تصمیم مهم با زمینه، گزینه‌ها و پیامد</p></div>
+      <div class="card"><span class="tag en">Single Source of Truth</span><p>هر تصمیم فقط در یک فایل؛ بقیه لینک می‌دهند</p></div>
+      <div class="card"><span class="tag blue en"><abbr class="tip" data-tip="فایلی کنار کد که قواعد کار و مسیر مستندات مرجع را به عامل‌های هوش مصنوعی می‌گوید.">AGENTS.md</abbr></span><p>قواعد اجرایی AI و مسیر منبع حقیقت، کنار کد</p></div>
+    </div>
+  </div>
+  <div class="refs">[32] Nygard, M. (2011). Documenting Architecture Decisions</div>
+  <aside class="notes"><p>تغییر رفتار بدون به‌روزرسانی مستند کامل نیست. مستندات تری‌پیلون همان Spec است و AI از روی آن کد می‌نویسد، نه از روی حدس.</p></aside>
+</section>
+
+<section class="slide" data-part="جمع‌بندی">
+  <span class="kicker">Answers</span>
+  <h2>پاسخ به سه پرسش</h2>
+  <div class="body">
+    <ol class="steps">
+      <li><b>چه چیزی آسان شده؟</b> پیچیدگی عرضی؛ نوشتن کد. سایت استاتیک عملاً با پرامپت ساخته می‌شود.</li>
+      <li><b>چه چیزی دشوار مانده؟</b> پیچیدگی ذاتی؛ تصمیم درباره این‌که چه باید ساخت. سه ریسک از چهار ریسک محصول با ماست.</li>
+      <li><b>راه‌حل؟</b> اجایل برای بازخورد، مستندسازی برای حافظه، <abbr class="tip" data-tip="توسعه مبتنی بر مشخصات (Spec-Driven Development): اول مشخصات مکتوب نوشته می‌شود و کد از روی آن ساخته می‌شود.">SDD</abbr> و Spec Kit برای هدایت AI.</li>
+    </ol>
+  </div>
+  <div class="refs">[1] Brooks · [8] Cagan · [11] Agile Manifesto · [26] Spec Kit</div>
+</section>
+
+<section class="slide" data-part="جمع‌بندی">
+  <span class="kicker">Hands-on exercises</span>
+  <h2>تمرین عملی برای شما</h2>
+  <div class="cols c3 body">
+    <div class="card"><span class="tag">تمرین ۱ · وایب کدینگ</span><h3>صفحه معرفی یک رویداد دانشگاهی</h3><p>با یک سایت مرجع و پرامپت شش‌بخشی بسازید و چک‌لیست بازبینی را اجرا کنید.</p></div>
+    <div class="card"><span class="tag">تمرین ۲ · <abbr class="tip" data-tip="مشخصات (Specification): سند مکتوبی از این‌که چه چیزی، چرا و با چه قواعدی ساخته شود.">Spec</abbr></span><h3>رزرو سالن مطالعه کتابخانه</h3><p>یک صفحه بنویسید: هدف، نقش‌ها، فیلدها، پنج قاعده و سه آزمون با قالب <bdi class="en">Given/When/Then</bdi>.</p></div>
+    <div class="card"><span class="tag">تمرین ۳ · کانبان</span><h3>از Spec تا بورد</h3><p>Spec تمرین ۲ را در ترلو به کارت تبدیل کنید و با سقف کار هم‌زمان ۲ یک هفته جلو ببرید.</p></div>
+  </div>
+  <aside class="notes"><p>تمرین‌ها به هم وصل‌اند: اول ساخت سریع، بعد Spec، بعد مدیریت کار. اگر کلاس ادامه دارد، تمرین ۲ را گروهی در کلاس انجام دهید.</p></aside>
+</section>
+
+<section class="slide dark" data-part="جمع‌بندی">
+  <div class="body">
+    <span class="kicker">Back to the thesis</span>
+    <blockquote class="q" style="color:#f8fafc">امروز خطر این نیست که دیر بسازیم؛<br>خطر این است که <b>چیز نادرست را خیلی سریع</b> بسازیم.</blockquote>
+    <div class="cite" style="color:#71717a">— برگرفته از علیرضا ارومند، «توسعه مبتنی بر مشخصات در عصر هوشواره»</div>
+    <p class="lead" style="margin-top:40px;color:#f8fafc">مستندسازی سرعت را کم نمی‌کند — <mark><b>جهت می‌دهد.</b></mark></p>
+  </div>
+  <aside class="notes"><p>یادآوری Verification و Validation: AI ما را در «درست ساختن» قوی کرده. وظیفه ما این است که مطمئن شویم «چیز درست» را می‌سازیم.</p></aside>
+</section>
+
+<section class="slide" data-part="منابع">
+  <span class="kicker">References</span>
+  <h2 style="margin-bottom:20px">منابع اصلی</h2>
+  <div class="cols en" style="direction:ltr;text-align:left;gap:40px;font-size:16px;line-height:1.6;color:var(--copy)">
+    <div>
+      <p style="font-size:16px">[1] Brooks, F. P. (1987). No Silver Bullet. <i>Computer</i>, 20(4), 10–19.</p>
+      <p style="font-size:16px">[2] Boehm, B. W. (1984). Verifying and Validating Software Requirements and Design Specifications. <i>IEEE Software</i>, 1(1).</p>
+      <p style="font-size:16px">[3] Boehm, B., &amp; Basili, V. R. (2001). Software Defect Reduction Top 10 List. <i>Computer</i>, 34(1).</p>
+      <p style="font-size:16px">[4] Peng, S., et al. (2023). The Impact of AI on Developer Productivity. arXiv:2302.06590.</p>
+      <p style="font-size:16px">[5] Perry, N., et al. (2023). Do Users Write More Insecure Code with AI Assistants? ACM CCS '23.</p>
+      <p style="font-size:16px">[6] Becker, J., et al. (2025). Measuring the Impact of Early-2025 AI on Experienced OSS Developer Productivity. arXiv:2507.09089.</p>
+      <p style="font-size:16px">[7] DORA / Google Cloud (2024). Accelerate <abbr class="tip" data-tip="حالت: داده‌هایی که در طول زمان تغییر می‌کنند، مثل مانده حساب یا وضعیت یک درخواست.">State</abbr> of <abbr class="tip" data-tip="پیوند توسعه و عملیات: خودکارسازی ساخت، آزمون، استقرار و پایش نرم‌افزار.">DevOps</abbr> Report.</p>
+      <p style="font-size:16px">[8] Cagan, M. (2017). <i>Inspired</i> (2nd ed.). Wiley.</p>
+      <p style="font-size:16px">[9] IEEE Computer Society (2024). <abbr class="tip" data-tip="پیکره دانش مهندسی نرم‌افزار (Software Engineering Body of Knowledge) که انجمن IEEE منتشر می‌کند.">SWEBOK</abbr> Guide v4.0.</p>
+      <p style="font-size:16px">[11] Beck, K., et al. (2001). Manifesto for Agile Software Development.</p>
+    </div>
+    <div>
+      <p style="font-size:16px">[14] Schwaber, K., &amp; Sutherland, J. (2020). The Scrum Guide.</p>
+      <p style="font-size:16px">[20] Sarkar, A., &amp; Drosos, I. (2025). Vibe coding: programming through conversation with AI. PPIG 2025.</p>
+      <p style="font-size:16px">[26] GitHub (2025). Spec Kit. github.com/github/spec-kit</p>
+      <p style="font-size:16px">[27] Böckeler, B. (2025). Understanding Spec-Driven-Development. martinfowler.com</p>
+      <p style="font-size:16px">[29] Evans, E. (2003). <i>Domain-Driven Design</i>. Addison-Wesley.</p>
+      <p style="font-size:16px">[30] Sandhu, R. S., et al. (1996). Role-Based Access Control Models. <i>Computer</i>, 29(2).</p>
+      <p style="font-size:16px">[32] Nygard, M. (2011). Documenting Architecture Decisions.</p>
+      <p style="font-size:16px">[33] Gentle, A. (2017). <i>Docs Like Code</i>.</p>
+      <p style="font-size:16px">[38] Pearce, H., et al. (2022). Asleep at the Keyboard? IEEE S&amp;P.</p>
+      <p style="font-size:16px">[40] Oroumand, A. <i>Spec-Driven Development in the Age of AI</i>.<br><bdi dir="rtl" style="font-family:var(--fa)">علیرضا ارومند، «توسعه مبتنی بر مشخصات در عصر هوشواره»</bdi></p>
+      <p style="font-size:16px;color:var(--muted)">Full list (40 references): presentation-outline.md</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide hero" data-nometa>
+  <div class="meta"><span>MANSVR.IR</span><span class="part">پرسش و پاسخ</span></div>
+  <div class="body center" style="text-align:center">
+    <h1 style="font-weight:200">سپاس از توجه شما</h1>
+    <div style="margin:36px 0"><span class="pixel">Q&amp;A</span></div>
+    <div style="display:flex;gap:14px;justify-content:center"><span class="pill en">mansvr.ir</span><a class="btn ghost" href="samples/vibe-site/index.html" target="_blank">نمونه ۱: سایت وایب کدینگ</a><a class="btn ghost" href="samples/sdd-spec/index.html" target="_blank">نمونه ۲: Spec بدهی دستی</a></div>
+  </div>
+</section>
+
+
+</div></div>
+
+<div id="hud">
+  <button id="b-next" title="بعدی (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-prev" title="قبلی (→)">›</button>
+  <button id="b-notes" title="یادداشت گوینده (N)">N</button>
+  <button id="b-grid" title="نمای کلی (O)">O</button>
+  <button id="b-theme" title="تم تیره (D)">D</button>
+  <button id="b-fs" title="تمام‌صفحه (F)">F</button>
+</div>
+<div id="notes-panel"></div>
+<script src="assets/deck.js?v=2"></script>
+</body>
+</html>

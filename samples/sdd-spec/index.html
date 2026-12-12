@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمونه Spec — بدهی دستی واحد (CB-M08)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  body { overflow: auto; height: auto; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 28px 96px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; font-size: 15px; color: var(--muted); }
+  .bar a { color: var(--blue); }
+  h1 { font-size: 40px; font-weight: 300; margin-bottom: 18px; }
+  h2 { font-size: 28px; margin: 44px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  p, li { font-size: 17px; line-height: 1.9; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 10px 12px; text-align: right; vertical-align: top; line-height: 1.8; color: var(--copy); }
+  th { color: var(--ink); font-weight: 500; background: var(--panel); }
+  code { font-family: var(--mono); font-size: .9em; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; direction: ltr; unicode-bidi: isolate; }
+  pre { direction: ltr; text-align: left; background: var(--footer); color: #e4e4e7; padding: 18px 22px; border-radius: 14px; overflow: auto; font: 14px/1.8 var(--mono); }
+  ul { padding-right: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><span>نمونه واقعی یک Spec از مستندات تری‌پیلون</span><a href="../../index.html">بازگشت به ارائه</a></div>
+  <article id="doc">در حال بارگذاری…</article>
+</main>
+<script>
+// Minimal Markdown renderer: headings, tables, lists, code blocks, bold, inline code.
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+function render(md) {
+  const L = md.split('\n'); let out = '', i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (l.startsWith('```')) { let b = []; i++; while (i < L.length && !L[i].startsWith('```')) b.push(L[i++]); i++; out += `<pre>${esc(b.join('\n'))}</pre>`; continue; }
+    const h = l.match(/^(#{1,3}) (.*)/); if (h) { out += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
+    if (l.startsWith('|')) {
+      const rows = []; while (i < L.length && L[i].startsWith('|')) rows.push(L[i++]);
+      const cells = r => r.split('|').slice(1, -1).map(c => c.trim());
+      out += '<table><tr>' + cells(rows[0]).map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' +
+        rows.slice(2).map(r => '<tr>' + cells(r).map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table>';
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.) /.test(l)) {
+      const ol = /^\d+\./.test(l.trim()); let items = [];
+      while (i < L.length && (/^\s*([-*]|\d+\.) /.test(L[i]) || (L[i].startsWith('  ') && L[i].trim()))) {
+        const t = L[i].replace(/^\s*([-*]|\d+\.) /, ''); items.push((/^\s{2,}[-*] /.test(L[i]) ? '— ' : '') + t); i++;
+      }
+      out += `<${ol ? 'ol' : 'ul'}>` + items.map(t => `<li>${inline(t)}</li>`).join('') + `</${ol ? 'ol' : 'ul'}>`; continue;
+    }
+    if (l.trim()) out += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return out;
+}
+fetch('m08-manual-unit-debt.md').then(r => r.text()).then(t => { document.getElementById('doc').innerHTML = render(t); })
+  .catch(() => { document.getElementById('doc').textContent = 'برای دیدن این صفحه، ارائه را با start.command اجرا کنید.'; });
+</script>
+</body>
+</html>

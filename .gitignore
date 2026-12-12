@@ -1,0 +1,4 @@
+.DS_Store
+.claude/settings.local.json
+# commercial font: do not publish
+assets/fonts/IRANSansX*
