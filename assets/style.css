@@ -575,3 +575,4 @@ body.overview .slide *, body.overview .slide { animation: none !important; }
 .steps-h.md::before { top: 30px; }
 .diagram .en-t { direction: ltr; unicode-bidi: plaintext; }
 .slide > .div-ic { top: auto; bottom: 100px; left: 128px; translate: none; width: 200px; height: 200px; border-radius: 52px; font-size: 100px; }
+.slide.clean::before { display: none; }
