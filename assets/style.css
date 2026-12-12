@@ -1,12 +1,6 @@
-/* Free Persian fallback for the published version (IRANSansX is not in the repo) */
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200..700&display=swap");
 /* Theme derived from mansvr.ir: paper/ink palette, guide grid, light display type, pixel accent */
 
-@font-face { font-family: "IRANSansX"; src: url("fonts/IRANSansXFaNum-UltraLight.ttf") format("truetype"); font-weight: 200; font-display: block; }
-@font-face { font-family: "IRANSansX"; src: url("fonts/IRANSansXFaNum-Light.ttf") format("truetype"); font-weight: 300; font-display: block; }
-@font-face { font-family: "IRANSansX"; src: url("fonts/IRANSansXFaNum-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
-@font-face { font-family: "IRANSansX"; src: url("fonts/IRANSansXFaNum-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
-@font-face { font-family: "IRANSansX"; src: url("fonts/IRANSansXFaNum-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Estedad"; src: url("fonts/Estedad-FD-wght.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
 @font-face { font-family: "Open Sans"; src: url("fonts/OpenSans-Light.ttf") format("truetype"); font-weight: 300; font-display: block; }
 @font-face { font-family: "Open Sans"; src: url("fonts/OpenSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Open Sans"; src: url("fonts/OpenSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }
@@ -30,8 +24,8 @@
   --green: #10b981;
   --red: #ef4444;
   --panel-shadow: #0f172a14;
-  --fa: "IRANSansX", "Vazirmatn", "Open Sans", system-ui, sans-serif;
-  --en: "Open Sans", "IRANSansX", "Vazirmatn", system-ui, sans-serif;
+  --fa: "Estedad", "Open Sans", system-ui, sans-serif;
+  --en: "Open Sans", "Estedad", system-ui, sans-serif;
   --px: "Pixelify Sans", ui-monospace, Menlo, monospace;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
